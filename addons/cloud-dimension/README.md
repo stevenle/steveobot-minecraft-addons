@@ -40,10 +40,10 @@ or so, and chat says when the castle has appeared.
 
 ## Floatatoes
 
-Flying potatoes, found only in the castle's glass case. Break the glass (it is
-normal glass) and tap one with a potato or baked potato to tame it. One in ten
-is golden. A tamed Floatato follows you, comes along through Cloud Portals,
-and catches you when you fall (Slow Falling). They cannot be hurt.
+Floating potato-cloud blocks, found only in the castle's glass case. Break the
+glass (it is normal glass) and mine them to take them home. Unlike ordinary
+blocks, a Floatato can be placed in mid-air with no supporting block — look into
+empty sky and use it to float one in front of you.
 
 ## The Nimbus King
 
@@ -75,12 +75,11 @@ player happens to have them loaded.
 
 The Nimbus King's and the Charge's behaviour is generated from the vanilla
 breeze by `assets/entities.mjs` (see that file), keeping its format version
-and component shapes. The Floatato's components follow Blub's, which load at
-the same format version.
+and component shapes.
 
 The models all come from `assets/models.mjs`: the blocks (Sky Gate portal,
-Puffy cloud, Fan Vent pad, Cloud Throne altar), the mobs (Angel Floatato,
-Spark Orb Charge, Breeze Emperor king) with their animations, and the Cloud
+Puffy cloud, Floatato potato-cloud, Fan Vent pad, Cloud Throne altar), the mobs
+(Spark Orb Charge, Breeze Emperor king) with their animations, and the Cloud
 Staff and Storm Crystal as 3D models in the hand. Each model maps onto its own
 atlas of painted swatches; glowing parts use a lower texture alpha on mobs and
 items (`entity_emissive_alpha`) and an undimmed material instance on blocks.
@@ -100,7 +99,7 @@ pack icon come from `assets/generate.mjs`.
 | `build` | Finish building now. |
 | `rebuild [start\|start_pad\|chain\|castle]` | Build a section again (the castle's mobs are spawned again too). |
 | `boss` | Call the Nimbus King without a crystal. |
-| `floatato [golden]` | Spawn a Floatato next to you. |
+| `floatato` | Give yourself a Floatato block. |
 | `floatatoes` | Count the Floatatoes in the glass case. |
 | `padpower [forward up]` | Show or set the Gust Pad launch strength (default 1.5 and 1.1). |
 | `portal`, `pad`, `crystal`, `staff` | Give yourself one. |
