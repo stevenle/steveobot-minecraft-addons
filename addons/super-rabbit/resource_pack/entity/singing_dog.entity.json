@@ -28,8 +28,8 @@
         "controller.render.steveo_singing_dog"
       ],
       "spawn_egg": {
-        "base_color": "#F5E8D0",
-        "overlay_color": "#D82828"
+        "base_color": "#F7F7F2",
+        "overlay_color": "#141418"
       }
     }
   }

@@ -12,6 +12,7 @@ export const VIKING_BOT = 'steveo:viking_bot';
 export const ROBO_CRAB = 'steveo:robo_crab';
 export const ROBO_LIZARD = 'steveo:robo_lizard';
 export const ROCKET_ROBO = 'steveo:rocket_robo';
+export const MEGA_ROBOT = 'steveo:mega_robot';
 export const KING_VIKING = 'steveo:king_viking';
 export const BILLIP = 'steveo:billip';
 export const ROBO_RABBIT_BOY = 'steveo:robo_rabbit_boy';
@@ -19,7 +20,7 @@ export const SUPER_RABBIT_BOSS = 'steveo:super_rabbit_boss';
 export const MEGA_ROBO = 'steveo:mega_robo';
 export const BOOM_BOLT = 'steveo:boom_bolt';
 
-export const CREW_BOSSES = [ROBO_RABBIT_BOY, BILLIP, SUPER_RABBIT_BOSS, MEGA_ROBO] as const;
+export const CREW_BOSSES = [BILLIP, SUPER_RABBIT_BOSS, MEGA_ROBO, KING_VIKING] as const;
 
 export const DIMENSIONS = ['overworld', 'nether', 'the_end'] as const;
 

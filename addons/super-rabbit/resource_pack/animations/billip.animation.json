@@ -20,14 +20,14 @@
         },
         "arm_l": {
           "rotation": [
-            "-math.cos(query.modified_distance_moved * 38.0) * 50 * query.modified_move_speed",
+            "-55.0 + math.sin(query.modified_distance_moved * 32.0 + query.life_time * 140.0) * 55.0",
             0,
             0
           ]
         },
         "arm_r": {
           "rotation": [
-            "math.cos(query.modified_distance_moved * 38.0) * 50 * query.modified_move_speed",
+            "-55.0 - math.sin(query.modified_distance_moved * 32.0 + query.life_time * 140.0) * 55.0",
             0,
             0
           ]

@@ -12,6 +12,7 @@ import {
   KING_VIKING,
   log,
   MEGA_ROBO,
+  MEGA_ROBOT,
   ROBO_CRAB,
   ROBO_LIZARD,
   ROBO_RABBIT_BOY,
@@ -36,6 +37,7 @@ const SPAWN_COMMANDS: Record<string, string> = {
   robo_crab: ROBO_CRAB,
   robo_lizard: ROBO_LIZARD,
   rocket_robo: ROCKET_ROBO,
+  mega_robot: MEGA_ROBOT,
   king_viking: KING_VIKING,
   billip: BILLIP,
   robo_rabbit_boy: ROBO_RABBIT_BOY,
@@ -80,7 +82,7 @@ system.afterEvents.scriptEventReceive.subscribe(
     if (cmd === 'status') {
       const count = (type: string) =>
         player.dimension.getEntities({ type, location: player.location, maxDistance: 64 }).length;
-      const robots = count(VIKING_BOT) + count(ROBO_CRAB) + count(ROBO_LIZARD) + count(ROCKET_ROBO);
+      const robots = count(VIKING_BOT) + count(ROBO_CRAB) + count(ROBO_LIZARD) + count(ROCKET_ROBO) + count(MEGA_ROBOT);
       const bosses = CREW_BOSSES.reduce((n, id) => n + count(id), 0);
       say(
         player,
