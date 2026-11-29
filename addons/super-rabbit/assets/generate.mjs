@@ -87,6 +87,14 @@ function paintRows(c, rows, legend, ox = 0, oy = 0) {
   });
 }
 
+function softBevel(base, edge, grain = 0.02) {
+  return (c, x, y, w, h) => {
+    fill(c, x, y, w, h, base, grain);
+    fill(c, x, y + h - 1, w, 1, edge, 0);
+    fill(c, x, y, w, 1, mix(base, [255, 255, 255], 0.12), 0);
+  };
+}
+
 function framed(base, border, grain = 0.04) {
   return (c, x, y, w, h) => {
     fill(c, x, y, w, h, base, grain);
@@ -141,10 +149,12 @@ function faceSizes([w, h, d]) {
   return { north: [w, h], south: [w, h], east: [d, h], west: [d, h], up: [w, d], down: [w, d] };
 }
 
-function buildEntity({ id, bones, cubes, bounds = [2, 2], egg, animKind = 'biped', scale }) {
+function buildEntity({ id, bones, cubes, bounds = [2, 2], egg, animKind = 'biped', scale, uvScale = 1 }) {
   const faces = [];
   cubes.forEach((cube, ci) => {
-    for (const [face, [w, h]] of Object.entries(faceSizes(cube.size))) faces.push({ ci, face, w, h });
+    for (const [face, [w, h]] of Object.entries(faceSizes(cube.size))) {
+      faces.push({ ci, face, w: Math.max(1, Math.round(w * uvScale)), h: Math.max(1, Math.round(h * uvScale)) });
+    }
   });
   const order = [...faces].sort((a, b) => b.h - a.h || b.w - a.w);
   let texW = 32;
@@ -227,14 +237,23 @@ function buildEntity({ id, bones, cubes, bounds = [2, 2], egg, animKind = 'biped
   const animateList = [];
   const hasBone = (name) => bones.some((b) => b.name === name);
 
-  if (animKind === 'biped' || animKind === 'boxer') {
+  if (animKind === 'biped' || animKind === 'boxer' || animKind === 'singer') {
     const walkBones = {};
     const legAmp = animKind === 'boxer' ? 42.0 : 34.0;
     const armAmp = animKind === 'boxer' ? 50.0 : 28.0;
     if (hasBone('leg_l')) walkBones.leg_l = { rotation: [`math.cos(query.modified_distance_moved * 38.0) * ${legAmp} * query.modified_move_speed`, 0, 0] };
     if (hasBone('leg_r')) walkBones.leg_r = { rotation: [`-math.cos(query.modified_distance_moved * 38.0) * ${legAmp} * query.modified_move_speed`, 0, 0] };
-    if (hasBone('arm_l')) walkBones.arm_l = { rotation: [`-math.cos(query.modified_distance_moved * 38.0) * ${armAmp} * query.modified_move_speed`, 0, 0] };
-    if (hasBone('arm_r')) walkBones.arm_r = { rotation: [`math.cos(query.modified_distance_moved * 38.0) * ${armAmp} * query.modified_move_speed`, 0, 0] };
+    if (animKind === 'singer') {
+      if (hasBone('arm_l')) walkBones.arm_l = { rotation: [0, 0, '-15.0 + math.sin(query.life_time * 200.0) * 18.0'] };
+      if (hasBone('arm_r')) walkBones.arm_r = { rotation: [0, 0, '15.0 - math.sin(query.life_time * 200.0) * 18.0'] };
+    } else if (animKind === 'boxer') {
+      // One arm raised up, one arm down, flip-flopping as Billip moves and bounces!
+      if (hasBone('arm_l')) walkBones.arm_l = { rotation: ['-55.0 + math.sin(query.modified_distance_moved * 32.0 + query.life_time * 140.0) * 55.0', 0, 0] };
+      if (hasBone('arm_r')) walkBones.arm_r = { rotation: ['-55.0 - math.sin(query.modified_distance_moved * 32.0 + query.life_time * 140.0) * 55.0', 0, 0] };
+    } else {
+      if (hasBone('arm_l')) walkBones.arm_l = { rotation: [`-math.cos(query.modified_distance_moved * 38.0) * ${armAmp} * query.modified_move_speed`, 0, 0] };
+      if (hasBone('arm_r')) walkBones.arm_r = { rotation: [`math.cos(query.modified_distance_moved * 38.0) * ${armAmp} * query.modified_move_speed`, 0, 0] };
+    }
     anims[`animation.steveo_${id}.walk`] = { loop: true, bones: walkBones };
     animRefs.walk = `animation.steveo_${id}.walk`;
     animateList.push('walk');
@@ -245,6 +264,14 @@ function buildEntity({ id, bones, cubes, bounds = [2, 2], egg, animKind = 'biped
       };
       animRefs.look = `animation.steveo_${id}.look`;
       animateList.push('look');
+    }
+    if (hasBone('tail')) {
+      anims[`animation.steveo_${id}.tail`] = {
+        loop: true,
+        bones: { tail: { rotation: [0, 'math.sin(query.life_time * 260.0) * 24.0', 0] } },
+      };
+      animRefs.tail = `animation.steveo_${id}.tail`;
+      animateList.push('tail');
     }
   } else if (animKind === 'quadruped') {
     const walkBones = {};
@@ -332,118 +359,152 @@ function buildEntity({ id, bones, cubes, bounds = [2, 2], egg, animKind = 'biped
 }
 
 // =========================================================================
-// 1. SINGING DOG (Friendly Animal Town mob)
+// 1. SINGING DOG (Variation D — Open-Eyed Joyful upright white dog, no outline)
 // =========================================================================
-buildEntity({
-  id: 'singing_dog',
-  bounds: [2, 2],
-  egg: ['#F5E8D0', '#D82828'],
-  animKind: 'quadruped',
-  bones: [
-    { name: 'root', pivot: [0, 0, 0] },
-    { name: 'body', parent: 'root', pivot: [0, 6, 0] },
-    { name: 'head', parent: 'body', pivot: [0, 9, -5] },
-    { name: 'tail', parent: 'body', pivot: [0, 8, 6] },
-    { name: 'leg_fl', parent: 'root', pivot: [-2.5, 4, -3.5] },
-    { name: 'leg_fr', parent: 'root', pivot: [2.5, 4, -3.5] },
-    { name: 'leg_bl', parent: 'root', pivot: [-2.5, 4, 3.5] },
-    { name: 'leg_br', parent: 'root', pivot: [2.5, 4, 3.5] },
-  ],
-  cubes: [
-    { bone: 'leg_fl', origin: [-3.5, 0, -4.5], size: [2, 5, 2], paint: P.cream },
-    { bone: 'leg_fr', origin: [1.5, 0, -4.5], size: [2, 5, 2], paint: P.cream },
-    { bone: 'leg_bl', origin: [-3.5, 0, 2.5], size: [2, 5, 2], paint: P.cream },
-    { bone: 'leg_br', origin: [1.5, 0, 2.5], size: [2, 5, 2], paint: P.cream },
-    {
-      bone: 'body', origin: [-4, 4, -5], size: [8, 6, 11],
-      paint: { all: P.cream, up: (c, x, y, w, h) => { fill(c, x, y, w, h, P.cream); fill(c, x + 1, y + 3, 4, 4, P.tan); } },
-    },
-    // Red musical collar with gold note badge
-    {
-      bone: 'body', origin: [-4.5, 5, -6], size: [9, 2, 2],
-      paint: { all: P.red, north: (c, x, y, w, h) => { fill(c, x, y, w, h, P.red); fill(c, x + 3, y, 3, 2, P.gold); } },
-    },
-    { bone: 'tail', origin: [-1, 8, 6], size: [2, 5, 2], paint: P.tan },
-    // Happy dog head + floppy tan ears + snout
-    {
-      bone: 'head', origin: [-3.5, 7, -11], size: [7, 7, 6],
-      paint: {
-        all: P.cream,
-        north: (c, x, y, w, h) => {
-          fill(c, x, y, w, h, P.cream);
-          paintRows(c, [
-            '.K...K.',
-            '.K...K.',
-            '.......',
-            '.R...R.',
-            '..RRR..',
-          ], { K: P.black, R: P.pink }, x, y + 1);
+{
+  const whiteShade = hex('#E6E8EE');
+  const paintFur = softBevel(P.white, whiteShade, 0.015);
+  const paintEar = softBevel(P.charcoal, P.black, 0.02);
+  buildEntity({
+    id: 'singing_dog',
+    bounds: [2.5, 2.5],
+    egg: ['#F7F7F2', '#141418'],
+    animKind: 'singer',
+    uvScale: 2,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-2, 8, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [2, 8, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 8, 0] },
+      { name: 'tail', parent: 'body', pivot: [0, 9, 2] },
+      { name: 'arm_l', parent: 'body', pivot: [-3, 15, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [3, 15, 0] },
+      { name: 'head', parent: 'body', pivot: [0, 17, 0] },
+    ],
+    cubes: [
+      // Two upright white legs + little feet (no black outline)
+      { bone: 'leg_l', origin: [-3, 1, -1], size: [2, 7, 2], paint: paintFur },
+      { bone: 'leg_l', origin: [-4, 0, -2], size: [3, 1.5, 3], paint: paintFur },
+      { bone: 'leg_r', origin: [1, 1, -1], size: [2, 7, 2], paint: paintFur },
+      { bone: 'leg_r', origin: [1, 0, -2], size: [3, 1.5, 3], paint: paintFur },
+      // Slim upright white body with cute dark spot on the back
+      {
+        bone: 'body', origin: [-3, 8, -2], size: [6, 9, 4],
+        paint: {
+          all: paintFur,
+          south: (c, x, y, w, h) => {
+            paintFur(c, x, y, w, h);
+            fill(c, x + 3, y + 4, 5, 5, P.charcoal, 0);
+          },
         },
       },
-    },
-    {
-      bone: 'head', origin: [-2, 7.5, -14], size: [4, 3, 3],
-      paint: { all: P.white, north: (c, x, y, w, h) => { fill(c, x, y, w, h, P.white); fill(c, x + 1, y, 2, 1, P.black); } },
-    },
-    { bone: 'head', origin: [-5.5, 7, -9], size: [2, 6, 3], paint: P.tan },
-    { bone: 'head', origin: [3.5, 7, -9], size: [2, 6, 3], paint: P.tan },
-  ],
-});
+      // Happy wagging white tail
+      { bone: 'tail', origin: [-1, 8.5, 2], size: [2, 2, 4], paint: paintFur },
+      // Outstretched white arms waving as he sings
+      { bone: 'arm_l', origin: [-10, 13.5, -1], size: [7, 2, 2], paint: paintFur },
+      { bone: 'arm_r', origin: [3, 13.5, -1], size: [7, 2, 2], paint: paintFur },
+      // White blocky dog head with open happy eyes, rosy cheeks & singing mouth with red tongue
+      {
+        bone: 'head', origin: [-4.5, 17, -4], size: [9, 8, 7],
+        paint: {
+          all: paintFur,
+          north: (c, x, y, w, h) => {
+            fill(c, x, y, w, h, P.white, 0.015);
+            paintRows(c, [
+              '..................',
+              '..................',
+              '....KK......KK....',
+              '....KK......KK....',
+              '....KK......KK....',
+              '..................',
+              '....KKKKKKKKKK....',
+              '....KKKKKKKKKK....',
+              '.....KKRRRRKK.....',
+              '.....KKRRRRKK.....',
+              '......KKKKKK......',
+            ], { K: P.black, R: P.red }, x, y + 2);
+            // Rosy pink cheeks
+            fill(c, x + 2, y + 7, 2, 2, P.pink, 0);
+            fill(c, x + w - 4, y + 7, 2, 2, P.pink, 0);
+          },
+        },
+      },
+      // Protruding white snout with black square nose at the front
+      {
+        bone: 'head', origin: [-2.5, 18.5, -7], size: [5, 4, 3],
+        paint: {
+          all: paintFur,
+          north: (c, x, y, w, h) => {
+            paintFur(c, x, y, w, h);
+            fill(c, x + 3, y + 1, 4, 3, P.black, 0);
+          },
+        },
+      },
+      // Floppy black ears on the sides of the head
+      { bone: 'head', origin: [-6.5, 17, -2], size: [2, 6, 4], paint: paintEar },
+      { bone: 'head', origin: [4.5, 17, -2], size: [2, 6, 4], paint: paintEar },
+    ],
+  });
+}
 
 // =========================================================================
-// 2. BILLIP (Super Rabbit All-Stars! — yellow square boxer with red gloves)
+// 2. BILLIP (Variation 2 — Book Exact: thin black outline, black stick limbs,
+//    simplified face, connected elbows, flip-flopping arms!)
 // =========================================================================
-buildEntity({
-  id: 'billip',
-  bounds: [2.5, 2.5],
-  egg: ['#F6DC24', '#D82828'],
-  animKind: 'boxer',
-  bones: [
-    { name: 'root', pivot: [0, 0, 0] },
-    { name: 'body', parent: 'root', pivot: [0, 9, 0] },
-    { name: 'arm_l', parent: 'body', pivot: [-6, 14, 0] },
-    { name: 'arm_r', parent: 'body', pivot: [6, 14, 0] },
-    { name: 'leg_l', parent: 'root', pivot: [-3, 8, 0] },
-    { name: 'leg_r', parent: 'root', pivot: [3, 8, 0] },
-  ],
-  cubes: [
-    // Thin gray stick legs + red boots
-    { bone: 'leg_l', origin: [-4, 2, -1], size: [2, 7, 2], paint: framed(P.steel, P.black, 0) },
-    { bone: 'leg_l', origin: [-4.5, 0, -3], size: [3, 3, 5], paint: framed(P.red, P.black, 0) },
-    { bone: 'leg_r', origin: [2, 2, -1], size: [2, 7, 2], paint: framed(P.steel, P.black, 0) },
-    { bone: 'leg_r', origin: [1.5, 0, -3], size: [3, 3, 5], paint: framed(P.red, P.black, 0) },
-    // Iconic bright yellow square body with bold black border + angry face
-    {
-      bone: 'body', origin: [-6, 9, -5], size: [12, 12, 10],
-      paint: {
-        all: framed(P.yellow, P.black, 0.02),
-        north: (c, x, y, w, h) => {
-          framed(P.yellow, P.black, 0.02)(c, x, y, w, h);
-          paintRows(c, [
-            '............',
-            '.KK......KK.',
-            '..KK....KK..',
-            '..K..RR..K..',
-            '..K..RR..K..',
-            '............',
-            '..KKKKKKKK..',
-            '..KWKWKWKK..',
-            '..KWWKWWKK..',
-            '...KKKKKK...',
-            '............',
-          ], { K: P.black, R: P.red, W: P.white }, x, y + 1);
+{
+  const stickPaint = softBevel(P.black, P.charcoal, 0);
+  const yellowPaint = framed(P.yellow, P.black, 0.015);
+  const glovePaint = framed(P.red, P.black, 0.02);
+  buildEntity({
+    id: 'billip',
+    bounds: [2.5, 2.5],
+    egg: ['#F6DC24', '#D82828'],
+    animKind: 'boxer',
+    uvScale: 2,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 9, 0] },
+      { name: 'arm_l', parent: 'body', pivot: [-6, 15.75, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [6, 15.75, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-3, 9, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [3, 9, 0] },
+    ],
+    cubes: [
+      // Black stick legs + simple black feet
+      { bone: 'leg_l', origin: [-4, 1, -0.75], size: [1.5, 8, 1.5], paint: stickPaint },
+      { bone: 'leg_l', origin: [-4.5, 0, -2.5], size: [2, 1.5, 3.5], paint: stickPaint },
+      { bone: 'leg_r', origin: [2.5, 1, -0.75], size: [1.5, 8, 1.5], paint: stickPaint },
+      { bone: 'leg_r', origin: [2.5, 0, -2.5], size: [2, 1.5, 3.5], paint: stickPaint },
+      // Yellow square body with thin black outline + simplified book face
+      {
+        bone: 'body', origin: [-6, 9, -5], size: [12, 12, 10],
+        paint: {
+          all: yellowPaint,
+          north: (c, x, y, w, h) => {
+            yellowPaint(c, x, y, w, h);
+            // Simple vertical-line eyes (spaced wider around the nose)
+            fill(c, x + 4, y + 6, 2, 5, P.black, 0);
+            fill(c, x + 18, y + 6, 2, 5, P.black, 0);
+            // Flat red square nose with thin black outline
+            fill(c, x + 9, y + 8, 6, 6, P.black, 0);
+            fill(c, x + 10, y + 9, 4, 4, P.red, 0);
+            // Simple straight line mouth
+            fill(c, x + 9, y + 17, 6, 2, P.black, 0);
+          },
         },
       },
-    },
-    // Thin gray stick arms + BIG red boxing gloves
-    { bone: 'arm_l', origin: [-11, 13, -1], size: [5, 2, 2], paint: framed(P.steel, P.black, 0) },
-    { bone: 'arm_l', origin: [-13, 15, -1], size: [2, 5, 2], paint: framed(P.steel, P.black, 0) },
-    { bone: 'arm_l', origin: [-15, 19, -3], size: [6, 5, 6], paint: framed(P.red, P.black, 0.03) },
-    { bone: 'arm_r', origin: [6, 13, -1], size: [5, 2, 2], paint: framed(P.steel, P.black, 0) },
-    { bone: 'arm_r', origin: [11, 15, -1], size: [2, 5, 2], paint: framed(P.steel, P.black, 0) },
-    { bone: 'arm_r', origin: [9, 19, -3], size: [6, 5, 6], paint: framed(P.red, P.black, 0.03) },
-  ],
-});
+      // Solid black stick arms with fully connected elbows + two-tier red boxing gloves (cuff + padded glove)
+      { bone: 'arm_l', origin: [-10.5, 15, -0.75], size: [4.5, 1.5, 1.5], paint: stickPaint },
+      { bone: 'arm_l', origin: [-10.5, 11.5, -0.75], size: [1.5, 5, 1.5], paint: stickPaint },
+      { bone: 'arm_l', origin: [-11.25, 11, -1.5], size: [3, 1.5, 3], paint: glovePaint },
+      { bone: 'arm_l', origin: [-12, 7.5, -2.25], size: [4.5, 3.5, 4.5], paint: glovePaint },
+      { bone: 'arm_r', origin: [6, 15, -0.75], size: [4.5, 1.5, 1.5], paint: stickPaint },
+      { bone: 'arm_r', origin: [9, 11.5, -0.75], size: [1.5, 5, 1.5], paint: stickPaint },
+      { bone: 'arm_r', origin: [8.25, 11, -1.5], size: [3, 1.5, 3], paint: glovePaint },
+      { bone: 'arm_r', origin: [7.5, 7.5, -2.25], size: [4.5, 3.5, 4.5], paint: glovePaint },
+    ],
+  });
+}
 
 // =========================================================================
 // 3. VIKING-BOT (Standard Robot Minion)

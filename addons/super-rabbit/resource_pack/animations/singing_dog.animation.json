@@ -4,32 +4,32 @@
     "animation.steveo_singing_dog.walk": {
       "loop": true,
       "bones": {
-        "leg_fl": {
+        "leg_l": {
           "rotation": [
-            "math.cos(query.modified_distance_moved * 42.0) * 38.0 * query.modified_move_speed",
+            "math.cos(query.modified_distance_moved * 38.0) * 34 * query.modified_move_speed",
             0,
             0
           ]
         },
-        "leg_br": {
+        "leg_r": {
           "rotation": [
-            "math.cos(query.modified_distance_moved * 42.0) * 38.0 * query.modified_move_speed",
+            "-math.cos(query.modified_distance_moved * 38.0) * 34 * query.modified_move_speed",
             0,
             0
           ]
         },
-        "leg_fr": {
+        "arm_l": {
           "rotation": [
-            "-math.cos(query.modified_distance_moved * 42.0) * 38.0 * query.modified_move_speed",
             0,
-            0
+            0,
+            "-15.0 + math.sin(query.life_time * 200.0) * 18.0"
           ]
         },
-        "leg_bl": {
+        "arm_r": {
           "rotation": [
-            "-math.cos(query.modified_distance_moved * 42.0) * 38.0 * query.modified_move_speed",
             0,
-            0
+            0,
+            "15.0 - math.sin(query.life_time * 200.0) * 18.0"
           ]
         }
       }
@@ -52,7 +52,7 @@
         "tail": {
           "rotation": [
             0,
-            "math.sin(query.life_time * 240.0) * 22.0",
+            "math.sin(query.life_time * 260.0) * 24.0",
             0
           ]
         }

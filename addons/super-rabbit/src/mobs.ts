@@ -8,7 +8,7 @@
  *   - Crew Bosses: Robo-Rabbit Boy (dash + bolts), Super Rabbit Boss (leap +
  *     ground-pound shockwave), Mega-Robo (splash rockets + reinforcements).
  */
-import { EntityDamageCause, Player, system, world, type Entity } from '@minecraft/server';
+import { Player, system, world, type Entity } from '@minecraft/server';
 
 import { launchBolt } from './bolts';
 import {
@@ -70,11 +70,19 @@ world.afterEvents.entityHurt.subscribe((event) => {
 const MELODY_PITCHES = [0.75, 0.89, 1.0, 1.12, 1.25, 1.5];
 
 function tickSingingDog(dog: Entity, tick: number): void {
+  // Spawn floating music notes frequently so Singing Dog is always visibly singing!
+  const noteOffset = {
+    x: (Math.random() - 0.5) * 0.9,
+    y: 1.45 + Math.random() * 0.45,
+    z: (Math.random() - 0.5) * 0.9,
+  };
+  dog.dimension.spawnParticle('minecraft:note_particle', add(dog.location, noteOffset));
+
   if (tick < (nextAction.get(dog.id) ?? 0)) return;
-  nextAction.set(dog.id, tick + 55 + Math.floor(Math.random() * 25));
-  const loc = add(dog.location, { x: 0, y: 1.1, z: 0 });
+  nextAction.set(dog.id, tick + 24 + Math.floor(Math.random() * 14));
+  const loc = add(dog.location, { x: 0, y: 1.6, z: 0 });
   const pitch = MELODY_PITCHES[Math.floor(Math.random() * MELODY_PITCHES.length)] ?? 1.0;
-  dog.dimension.playSound('note.harp', loc, { volume: 1.0, pitch });
+  dog.dimension.playSound('note.harp', loc, { volume: 0.9, pitch });
   dog.dimension.spawnParticle('minecraft:note_particle', loc);
   for (const player of dog.dimension.getPlayers({ location: dog.location, maxDistance: 8 })) {
     player.addEffect('regeneration', 80, { amplifier: 0, showParticles: false });
@@ -149,22 +157,16 @@ function tickBillip(billip: Entity, tick: number): void {
   billip.dimension.playSound('mob.irongolem.throw', billip.location, { volume: 0.9, pitch: 1.3 });
 }
 
-function tickRoboRabbitBoy(boss: Entity, tick: number): void {
-  if (tick < (nextAction.get(boss.id) ?? 0)) return;
-  const target = nearestPlayer(boss, 22);
+function tickRoboRabbitBoy(ally: Entity, tick: number): void {
+  if (tick < (nextAction.get(ally.id) ?? 0)) return;
+  const target = ally.dimension
+    .getEntities({ location: ally.location, maxDistance: 16, families: ['monster'] })
+    .filter((m) => m.id !== ally.id && !(m instanceof Player))
+    .sort((a, b) => dist(a.location, ally.location) - dist(b.location, ally.location))[0];
   if (!target) return;
-  nextAction.set(boss.id, tick + 55 + Math.floor(Math.random() * 20));
-  const d = dist(target.location, boss.location);
-  const from = boss.getHeadLocation();
-  const aim = normalize(sub(add(target.location, { x: 0, y: 1, z: 0 }), from));
-  if (d >= 5) {
-    for (const angle of [-8, 8]) {
-      launchBolt(boss, add(from, aim), yaw(aim, angle), { speed: 0.8, damage: 4, splashRadius: 0, maxTicks: 40 });
-    }
-    boss.dimension.playSound('random.orb', from, { volume: 1.0, pitch: 1.5 });
-  } else {
-    boss.applyKnockback({ x: aim.x * 0.95, z: aim.z * 0.95 }, 0.55);
-  }
+  nextAction.set(ally.id, tick + 55 + Math.floor(Math.random() * 20));
+  const dir = normalize(sub(target.location, ally.location));
+  ally.applyKnockback({ x: dir.x * 0.9, z: dir.z * 0.9 }, 0.45);
 }
 
 function tickSuperRabbitBoss(boss: Entity, tick: number): void {
@@ -176,24 +178,6 @@ function tickSuperRabbitBoss(boss: Entity, tick: number): void {
   const dir = normalize(sub(target.location, boss.location));
   boss.applyKnockback({ x: dir.x * 0.9, z: dir.z * 0.9 }, 0.65);
   boss.dimension.playSound('mob.ravager.roar', boss.location, { volume: 1.2, pitch: 0.85 });
-
-  // Ground-pound shockwave shortly after the leap lands
-  system.runTimeout(() => {
-    if (!boss.isValid) return;
-    try {
-      const at = boss.location;
-      boss.dimension.spawnParticle('minecraft:large_explosion', at);
-      boss.dimension.playSound('random.explode', at, { volume: 1.1, pitch: 0.7 });
-      for (const player of boss.dimension.getPlayers({ location: at, maxDistance: 5.5 })) {
-        if (!isVulnerable(player)) continue;
-        player.applyDamage(6, { cause: EntityDamageCause.entityAttack, damagingEntity: boss });
-        const push = normalize({ x: player.location.x - at.x, y: 0, z: player.location.z - at.z });
-        player.applyKnockback({ x: push.x * 1.4, z: push.z * 1.4 }, 0.6);
-      }
-    } catch {
-      // Unloaded.
-    }
-  }, 16);
 }
 
 const MEGA_SUMMONED_PROP = 'steveo:mega_summoned';
@@ -253,7 +237,6 @@ system.runInterval(() => {
 // ---------- Boss defeat announcements & cleanup ----------
 
 const BOSS_NAMES: Record<string, string> = {
-  [ROBO_RABBIT_BOY]: 'Robo-Rabbit Boy',
   [BILLIP]: 'Billip',
   [SUPER_RABBIT_BOSS]: 'Super Rabbit Boss',
   [MEGA_ROBO]: 'Mega-Robo',
@@ -273,5 +256,5 @@ world.afterEvents.entityDie.subscribe(
       // Unloading.
     }
   },
-  { entityTypes: [...CREW_BOSSES, KING_VIKING] },
+  { entityTypes: [...CREW_BOSSES] },
 );

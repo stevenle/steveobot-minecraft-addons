@@ -60,12 +60,13 @@
       },
       "steveo:billip": {
         "volume": 1.0,
-        "pitch": [1.1, 1.3],
+        "pitch": [1.0, 1.2],
         "events": {
-          "ambient": "mob.slime.big",
-          "hurt": "mob.irongolem.hit",
-          "death": "mob.irongolem.death",
-          "attack": "mob.irongolem.throw"
+          "ambient": "mob.villager.idle",
+          "hurt": "mob.zombie.hurt",
+          "death": "mob.zombie.death",
+          "step": "mob.zombie.step",
+          "attack": "mob.zombie.wood"
         }
       },
       "steveo:robo_rabbit_boy": {

@@ -4,12 +4,13 @@ Characters, robot minions, crew bosses, and King Viking's 5-floor **Boom Boom Fa
 
 ## Mobs
 
-### Animal Town
+### Animal Town & Friendly Allies
 | Mob | Health | Spawning | What it does |
 |---|---|---|---|
-| **Singing Dog** | 20 | Plains, forest, meadow (day) & spawn egg | Plays cheerful note-block jingles with music-note particles and gives nearby players brief **Regeneration** and **Speed**. Healable with carrots or bones. |
+| **Singing Dog** | 20 | Plains, forest, meadow (day) & spawn egg | Upright bipedal singing dog from the book. Plays cheerful note-block jingles with music-note particles and gives nearby players brief **Regeneration** and **Speed**. Healable with carrots or bones. |
+| **Robo-Rabbit Boy** | 80 | Spawn egg | Friendly robotic ally that zooms around and dashes at nearby hostile mobs. Healable with carrots or iron ingots. |
 
-### King Viking & His Robot Army
+### King Viking's Robot Minions
 Spawn naturally at night on the surface and via spawn eggs in Creative.
 
 | Mob | Health | What it does |
@@ -18,25 +19,24 @@ Spawn naturally at night on the surface and via spawn eggs in Creative.
 | **Robo-Crab** | 22 | Sturdy armored crab robot with knockback resistance. |
 | **Robo-Lizard** | 16 | Fast ambush robot that darts in and spits energy bolts. |
 | **Rocket-Robo** | 16 | Hovering jetpack robot with flame particles and thruster hops. |
-| **King Viking** | 80 | Spawns rarely at night (and on Floor 5 of the Boom Boom Factory). Shouts *"NO FUN ALLOWED!"*, fires Boom Bolts, and summons Viking-Bot guards. |
 
-### King Viking's Crew Bosses
-Harder bosses with boss bars — spawn via Creative spawn eggs or by climbing the **Boom Boom Factory**.
+### Bosses
+Harder bosses with named boss bars — spawn via Creative spawn eggs or by climbing the **Boom Boom Factory**.
 
 | Boss | Health | Boom Boom Factory Floor | Signature Move |
 |---|---|---|---|
-| **Robo-Rabbit Boy** | 80 | Floor 1 — Assembly Line | Super fast, dashes and fires twin energy bolts. |
 | **Billip** | 90 | Floor 2 — All-Stars Arena | Yellow cube boxer with red boxing gloves (*Super Rabbit All-Stars!*). Hitting a player inflicts **Slowness II** (draining their super speed/power). |
-| **Super Rabbit Boss** | 110 | Floor 3 — Shadow Lab | Giant dark corrupted rabbit that leaps and slams a **ground-pound shockwave**. |
+| **Super Rabbit Boss** | 110 | Floor 3 — Shadow Lab | Giant dark corrupted rabbit that leaps at players for heavy melee hits. |
 | **Mega-Robo** | 130 | Floor 4 — Rocket Forge | Towering factory mech that fires explosive splash rockets (safe for blocks) and summons Viking-Bots below half health. |
+| **King Viking** | 160 | Floor 5 — Throne Room | The main boss! Shouts *"NO FUN ALLOWED!"*, fires Boom Bolts, and summons Viking-Bot guards. |
 
 ## Boom Boom Factory
 
 King Viking's 5-story tower generates rarely in plains, desert, savanna, badlands, and hills chunks (or place one right in front of you with `/scriptevent steveo:super_rabbit factory`).
 
-Each floor has a distinct theme and a glowing **Boss Pad** in the center — walk near it in Survival/Adventure or right-click/tap it to trigger that floor's boss fight:
+Each floor has a distinct theme and a glowing **Boss Pad** in the center — walk near it in Survival/Adventure or right-click/tap it to trigger that floor's encounter:
 
-1. **Floor 1 — Assembly Line:** Conveyor belts, hazard stripes, smelters → **Robo-Rabbit Boy**
+1. **Floor 1 — Assembly Line:** Conveyor belts, hazard stripes, smelters → **Robot Squad** (2 Viking-Bots, Robo-Crab, Rocket-Robo)
 2. **Floor 2 — All-Stars Boxing Arena:** Raised red-and-white boxing ring with ropes & spotlights → **Billip**
 3. **Floor 3 — Upside-Down Shadow Lab:** Deepslate, amethyst pillars, crying obsidian & magenta consoles → **Super Rabbit Boss**
 4. **Floor 4 — Rocket Forge:** Copper pipes, blast furnaces, glass-enclosed lava vats → **Mega-Robo**

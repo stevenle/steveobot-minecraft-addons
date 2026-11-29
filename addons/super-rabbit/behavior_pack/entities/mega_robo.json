@@ -10,7 +10,7 @@
       "minecraft:type_family": { "family": ["steveo_mega_robo", "steveo_robot", "steveo_boss", "monster", "mob"] },
       "minecraft:health": { "value": 130, "max": 130 },
       "minecraft:attack": { "damage": 8 },
-      "minecraft:boss": { "should_darken_sky": false, "hud_range": 34 },
+      "minecraft:boss": { "name": "Mega-Robo", "should_darken_sky": false, "hud_range": 34 },
       "minecraft:collision_box": { "width": 1.4, "height": 2.7 },
       "minecraft:movement": { "value": 0.22 },
       "minecraft:movement.basic": {},

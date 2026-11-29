@@ -10,7 +10,7 @@
       "minecraft:type_family": { "family": ["steveo_billip", "steveo_boss", "monster", "mob"] },
       "minecraft:health": { "value": 90, "max": 90 },
       "minecraft:attack": { "damage": 5 },
-      "minecraft:boss": { "should_darken_sky": false, "hud_range": 28 },
+      "minecraft:boss": { "name": "Billip", "should_darken_sky": false, "hud_range": 28 },
       "minecraft:collision_box": { "width": 0.9, "height": 1.6 },
       "minecraft:movement": { "value": 0.29 },
       "minecraft:movement.basic": {},

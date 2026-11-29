@@ -19,7 +19,7 @@ export const SUPER_RABBIT_BOSS = 'steveo:super_rabbit_boss';
 export const MEGA_ROBO = 'steveo:mega_robo';
 export const BOOM_BOLT = 'steveo:boom_bolt';
 
-export const CREW_BOSSES = [ROBO_RABBIT_BOY, BILLIP, SUPER_RABBIT_BOSS, MEGA_ROBO] as const;
+export const CREW_BOSSES = [BILLIP, SUPER_RABBIT_BOSS, MEGA_ROBO, KING_VIKING] as const;
 
 export const DIMENSIONS = ['overworld', 'nether', 'the_end'] as const;
 

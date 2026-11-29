@@ -21,7 +21,7 @@ item.spawn_egg.entity.steveo:robo_rabbit_boy.name=Spawn Robo-Rabbit Boy
 item.spawn_egg.entity.steveo:super_rabbit_boss.name=Spawn Super Rabbit Boss
 item.spawn_egg.entity.steveo:mega_robo.name=Spawn Mega-Robo
 
-tile.steveo:boss_pad_1.name=Floor 1 Boss Pad (Robo-Rabbit Boy)
+tile.steveo:boss_pad_1.name=Floor 1 Boss Pad (Robot Squad)
 tile.steveo:boss_pad_2.name=Floor 2 Boss Pad (Billip)
 tile.steveo:boss_pad_3.name=Floor 3 Boss Pad (Super Rabbit Boss)
 tile.steveo:boss_pad_4.name=Floor 4 Boss Pad (Mega-Robo)
@@ -29,7 +29,7 @@ tile.steveo:boss_pad_5.name=Floor 5 Boss Pad (King Viking)
 
 super_rabbit.king_viking.cry=King Viking: "NO FUN ALLOWED! Robots, get them!"
 super_rabbit.billip.drain=Billip tapped you and drained your speed!
-super_rabbit.boss.floor1=Floor 1 - Assembly Line: Robo-Rabbit Boy activates!
+super_rabbit.boss.floor1=Floor 1 - Assembly Line: King Viking's Robot Squad activates!
 super_rabbit.boss.floor2=Floor 2 - All-Stars Arena: Billip steps into the ring!
 super_rabbit.boss.floor3=Floor 3 - Shadow Lab: Super Rabbit Boss appears!
 super_rabbit.boss.floor4=Floor 4 - Rocket Forge: Mega-Robo powers up!

@@ -7,10 +7,9 @@
       "is_summonable": true
     },
     "components": {
-      "minecraft:type_family": { "family": ["steveo_robo_rabbit_boy", "steveo_robot", "steveo_boss", "monster", "mob"] },
+      "minecraft:type_family": { "family": ["steveo_robo_rabbit_boy", "steveo_ally", "mob"] },
       "minecraft:health": { "value": 80, "max": 80 },
-      "minecraft:attack": { "damage": 5 },
-      "minecraft:boss": { "should_darken_sky": false, "hud_range": 28 },
+      "minecraft:attack": { "damage": 6 },
       "minecraft:collision_box": { "width": 0.75, "height": 1.85 },
       "minecraft:movement": { "value": 0.32 },
       "minecraft:movement.basic": {},
@@ -22,27 +21,54 @@
       "minecraft:persistent": {},
       "minecraft:nameable": {},
       "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0, "breathes_water": true },
+      "minecraft:healable": {
+        "items": [
+          { "item": "minecraft:carrot", "heal_amount": 10 },
+          { "item": "minecraft:golden_carrot", "heal_amount": 30 },
+          { "item": "minecraft:iron_ingot", "heal_amount": 25 }
+        ]
+      },
       "minecraft:damage_sensor": {
         "triggers": [
           { "cause": "fall", "deals_damage": false }
         ]
       },
       "minecraft:follow_range": { "value": 28, "max": 28 },
-      "minecraft:loot": { "table": "loot_tables/entities/crew_boss.json" },
-      "minecraft:experience_reward": { "on_death": "55" },
+      "minecraft:loot": { "table": "loot_tables/entities/robot_minion.json" },
       "minecraft:behavior.float": { "priority": 0 },
-      "minecraft:behavior.hurt_by_target": { "priority": 1 },
       "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.25, "track_target": true },
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 2,
         "must_see": false,
         "reselect_targets": true,
         "entity_types": [
-          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 28 }
+          {
+            "filters": {
+              "all_of": [
+                { "test": "is_family", "subject": "other", "value": "monster" },
+                { "test": "is_family", "subject": "other", "operator": "!=", "value": "player" },
+                { "test": "is_family", "subject": "other", "operator": "!=", "value": "steveo_ally" }
+              ]
+            },
+            "max_dist": 24
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                { "test": "is_family", "subject": "other", "operator": "!=", "value": "player" },
+                { "test": "is_family", "subject": "other", "operator": "!=", "value": "steveo_ally" }
+              ]
+            }
+          }
         ]
       },
       "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.9 },
-      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 14 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 12 },
       "minecraft:behavior.random_look_around": { "priority": 8 }
     }
   }

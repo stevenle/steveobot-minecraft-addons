@@ -10,7 +10,7 @@
       "minecraft:type_family": { "family": ["steveo_super_rabbit_boss", "steveo_boss", "monster", "mob"] },
       "minecraft:health": { "value": 110, "max": 110 },
       "minecraft:attack": { "damage": 7 },
-      "minecraft:boss": { "should_darken_sky": false, "hud_range": 32 },
+      "minecraft:boss": { "name": "Super Rabbit Boss", "should_darken_sky": false, "hud_range": 32 },
       "minecraft:collision_box": { "width": 1.1, "height": 2.4 },
       "minecraft:movement": { "value": 0.27 },
       "minecraft:movement.basic": {},
