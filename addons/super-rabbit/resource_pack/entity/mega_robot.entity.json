@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "steveo:mega_robot",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "red": "textures/entity/mega_robot_red",
+        "teal": "textures/entity/mega_robot_teal"
+      },
+      "geometry": {
+        "default": "geometry.steveo_mega_robot"
+      },
+      "animations": {
+        "walk": "animation.steveo_mega_robot.walk",
+        "look": "animation.steveo_mega_robot.look"
+      },
+      "scripts": {
+        "animate": [
+          "walk",
+          "look"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.steveo_mega_robot"
+      ],
+      "spawn_egg": {
+        "base_color": "#DF422A",
+        "overlay_color": "#1B9E85"
+      }
+    }
+  }
+}

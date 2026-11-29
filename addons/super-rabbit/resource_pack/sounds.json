@@ -88,6 +88,16 @@
           "step": "mob.ravager.step"
         }
       },
+      "steveo:mega_robot": {
+        "volume": 0.9,
+        "pitch": [1.0, 1.2],
+        "events": {
+          "ambient": "mob.irongolem.walk",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death",
+          "step": "mob.irongolem.walk"
+        }
+      },
       "steveo:mega_robo": {
         "volume": 1.0,
         "pitch": [0.55, 0.7],

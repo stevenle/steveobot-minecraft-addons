@@ -912,7 +912,144 @@ buildEntity({
 });
 
 // =========================================================================
-// 11. BOOM BOLT (Energy projectile)
+// 11. MEGA ROBOT (Book-accurate Red & Teal variants with top antenna!)
+// =========================================================================
+{
+  const stickPaint = softBevel(P.black, P.charcoal, 0);
+  const megaRed = hex('#DF422A');
+  const megaTeal = hex('#1B9E85');
+
+  const makeMegaRobotCubes = (bodyCol, bulbCol) => {
+    const boxPaint = framed(bodyCol, P.black, 0.015);
+    const bulbPaint = framed(bulbCol, P.black, 0.01);
+    return [
+      // Black stick legs + little feet
+      { bone: 'leg_l', origin: [-3, 1, -0.75], size: [1.5, 8.5, 1.5], paint: stickPaint },
+      { bone: 'leg_l', origin: [-3.5, 0, -2.5], size: [2, 1.5, 3.5], paint: stickPaint },
+      { bone: 'leg_r', origin: [1.5, 1, -0.75], size: [1.5, 8.5, 1.5], paint: stickPaint },
+      { bone: 'leg_r', origin: [1.5, 0, -2.5], size: [2, 1.5, 3.5], paint: stickPaint },
+      // Narrow vertical rectangular torso
+      { bone: 'body', origin: [-2, 9, -2], size: [4, 7, 4], paint: boxPaint },
+      // Bent black stick arms (connected elbows)
+      { bone: 'arm_l', origin: [-6, 14, -0.75], size: [4, 1.5, 1.5], paint: stickPaint },
+      { bone: 'arm_l', origin: [-6, 10, -0.75], size: [1.5, 5.5, 1.5], paint: stickPaint },
+      { bone: 'arm_r', origin: [2, 14, -0.75], size: [4, 1.5, 1.5], paint: stickPaint },
+      { bone: 'arm_r', origin: [4.5, 10, -0.75], size: [1.5, 5.5, 1.5], paint: stickPaint },
+      // Big square TV-style head with mischievous slanted brows, vertical eyes, and smirk!
+      {
+        bone: 'head', origin: [-5.5, 16, -4.5], size: [11, 11, 9],
+        paint: {
+          all: boxPaint,
+          north: (c, x, y, w, h) => {
+            boxPaint(c, x, y, w, h);
+            // Slanted angry/mischievous brows, vertical eyes, and U-smirk
+            paintRows(c, [
+              '......................',
+              '......................',
+              '...KK............KK...',
+              '....KK..........KK....',
+              '.....KK........KK.....',
+              '.....K..........K.....',
+              '.....KK........KK.....',
+              '.....KK........KK.....',
+              '.....KK........KK.....',
+              '......................',
+              '........K....K........',
+              '........K....K........',
+              '........K....K........',
+              '.........KKKK.........',
+              '......................',
+            ], { K: P.black }, x, y + 3);
+          },
+        },
+      },
+      // Top antenna rod + contrasting square bulb
+      { bone: 'head', origin: [-0.5, 27, -0.5], size: [1, 3.5, 1], paint: stickPaint },
+      { bone: 'head', origin: [-1.25, 30.5, -1.25], size: [2.5, 2.5, 2.5], paint: bulbPaint },
+    ];
+  };
+
+  const megaBones = [
+    { name: 'root', pivot: [0, 0, 0] },
+    { name: 'leg_l', parent: 'root', pivot: [-2.25, 9, 0] },
+    { name: 'leg_r', parent: 'root', pivot: [2.25, 9, 0] },
+    { name: 'body', parent: 'root', pivot: [0, 9, 0] },
+    { name: 'arm_l', parent: 'body', pivot: [-2, 14.75, 0] },
+    { name: 'arm_r', parent: 'body', pivot: [2, 14.75, 0] },
+    { name: 'head', parent: 'body', pivot: [0, 16, 0] },
+  ];
+
+  // Build base geometry & red texture first
+  buildEntity({
+    id: 'mega_robot',
+    bounds: [2.5, 3],
+    egg: ['#DF422A', '#1B9E85'],
+    animKind: 'biped',
+    uvScale: 2,
+    bones: megaBones,
+    cubes: makeMegaRobotCubes(megaRed, megaTeal),
+  });
+  // Copy red texture to mega_robot_red.png, then paint teal variant with identical UV layout
+  fs.copyFileSync(
+    path.join(out, 'resource_pack/textures/entity/mega_robot.png'),
+    path.join(out, 'resource_pack/textures/entity/mega_robot_red.png'),
+  );
+  // Regenerate texture with teal palette (same cube sizes -> identical UV packing!)
+  buildEntity({
+    id: 'mega_robot',
+    bounds: [2.5, 3],
+    egg: ['#DF422A', '#1B9E85'],
+    animKind: 'biped',
+    uvScale: 2,
+    bones: megaBones,
+    cubes: makeMegaRobotCubes(megaTeal, megaRed),
+  });
+  fs.renameSync(
+    path.join(out, 'resource_pack/textures/entity/mega_robot.png'),
+    path.join(out, 'resource_pack/textures/entity/mega_robot_teal.png'),
+  );
+
+  // Override client entity & render controller to switch between Red (variant 0) and Teal (variant 1)
+  write('resource_pack/render_controllers/mega_robot.render_controllers.json', json({
+    format_version: '1.10.0',
+    render_controllers: {
+      'controller.render.steveo_mega_robot': {
+        arrays: {
+          textures: {
+            'Array.skins': ['Texture.red', 'Texture.teal'],
+          },
+        },
+        geometry: 'geometry.default',
+        materials: [{ '*': 'material.default' }],
+        textures: ['Array.skins[query.variant]'],
+      },
+    },
+  }));
+  write('resource_pack/entity/mega_robot.entity.json', json({
+    format_version: '1.10.0',
+    'minecraft:client_entity': {
+      description: {
+        identifier: 'steveo:mega_robot',
+        materials: { default: 'entity_alphatest' },
+        textures: {
+          red: 'textures/entity/mega_robot_red',
+          teal: 'textures/entity/mega_robot_teal',
+        },
+        geometry: { default: 'geometry.steveo_mega_robot' },
+        animations: {
+          walk: 'animation.steveo_mega_robot.walk',
+          look: 'animation.steveo_mega_robot.look',
+        },
+        scripts: { animate: ['walk', 'look'] },
+        render_controllers: ['controller.render.steveo_mega_robot'],
+        spawn_egg: { base_color: '#DF422A', overlay_color: '#1B9E85' },
+      },
+    },
+  }));
+}
+
+// =========================================================================
+// 12. BOOM BOLT (Energy projectile)
 // =========================================================================
 buildEntity({
   id: 'boom_bolt',

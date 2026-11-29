@@ -12,6 +12,7 @@ export const VIKING_BOT = 'steveo:viking_bot';
 export const ROBO_CRAB = 'steveo:robo_crab';
 export const ROBO_LIZARD = 'steveo:robo_lizard';
 export const ROCKET_ROBO = 'steveo:rocket_robo';
+export const MEGA_ROBOT = 'steveo:mega_robot';
 export const KING_VIKING = 'steveo:king_viking';
 export const BILLIP = 'steveo:billip';
 export const ROBO_RABBIT_BOY = 'steveo:robo_rabbit_boy';

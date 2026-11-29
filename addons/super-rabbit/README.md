@@ -19,6 +19,7 @@ Spawn naturally at night on the surface and via spawn eggs in Creative.
 | **Robo-Crab** | 22 | Sturdy armored crab robot with knockback resistance. |
 | **Robo-Lizard** | 16 | Fast ambush robot that darts in and spits energy bolts. |
 | **Rocket-Robo** | 16 | Hovering jetpack robot with flame particles and thruster hops. |
+| **Mega Robot** | 28 | Book-accurate boxy Red & Teal robots with top antennas and black stick limbs; spawn in squads at night. |
 
 ### Bosses
 Harder bosses with named boss bars — spawn via Creative spawn eggs or by climbing the **Boom Boom Factory**.
