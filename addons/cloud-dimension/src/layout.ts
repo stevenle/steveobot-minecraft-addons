@@ -40,7 +40,7 @@ export const ARENA_RADIUS = ARENA_HALF - 1;
 export const ALTAR = { x: CASTLE.x, y: ARENA.y, z: CASTLE.z + 6 };
 export const KING_SPAWN = { x: CASTLE.x + 0.5, y: ARENA.y + 1, z: CASTLE.z - 4.5 };
 /** Inside of the Floatatoes' glass case, behind the altar. */
-const CASE = { x0: CASTLE.x - 2, x1: CASTLE.x + 2, z0: CASTLE.z + 9, z1: CASTLE.z + 11, y0: ARENA.y, y1: ARENA.y + 2 };
+export const CASE = { x0: CASTLE.x - 2, x1: CASTLE.x + 2, z0: CASTLE.z + 9, z1: CASTLE.z + 11, y0: ARENA.y, y1: ARENA.y + 2 };
 /** In front of the castle gate, for the debug teleport. */
 export const CASTLE_GATE = { x: CASTLE.x + 0.5, y: CASTLE.y + 1, z: CASTLE.z - WALL_HALF - 3.5 };
 /** Courtyard spots where Charge minions turn up. */
@@ -321,15 +321,14 @@ export function castlePlan(): Placement[] {
   for (const x of [CASE.x0, CASE.x1]) {
     for (const z of [CASE.z0, CASE.z1]) plan.push(block({ x, y: KEEP_ROOF, z }, LIGHT));
   }
-  plan.push({ kind: 'spawn', at: { x: cx + 0.5, y: CASE.y0 + 0.5, z: CASE.z0 + 1.5 }, id: FLOATATO, count: 4 });
+  for (const x of [cx - 1, cx + 1]) {
+    for (const z of [CASE.z0, CASE.z1]) plan.push(block({ x, y: CASE.y0 + 1, z }, FLOATATO));
+  }
 
   // Guards in the courtyard.
   for (const at of COURTYARD_SPOTS.slice(0, 4)) plan.push({ kind: 'spawn', at, id: CHARGE, count: 1 });
   return plan;
 }
-
-/** True if the point is inside the Floatatoes' glass case (for the "already spawned" check). */
-export const CASE_CENTER = { x: (CASE.x0 + CASE.x1) / 2 + 0.5, y: CASE.y0 + 1, z: (CASE.z0 + CASE.z1) / 2 + 0.5 };
 
 export type Section = { key: string; plan: () => Placement[] };
 

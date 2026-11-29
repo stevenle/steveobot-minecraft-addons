@@ -6,7 +6,7 @@
 // regenerating it.
 //
 // The models were picked from the mockup page (cloud-dimension-models.html):
-//   Cloud Portal   A  Sky Gate            Floatato     A  Angel (no face)
+//   Cloud Portal   A  Sky Gate            Floatato     Puffy potato-cloud block
 //   Cloud Block    A  Puffy               Charge       C  Spark Orb
 //   Gust Pad       A  Fan Vent            Nimbus King  C  Breeze Emperor
 //   Storm Altar    B  Cloud Throne Pillar Cloud Staff  C  Wind Orb Staff
@@ -138,7 +138,7 @@ const COLUMNS = 4;
  * swatch, and returns the atlas plus a per-face UV function.
  * Glow lowers the alpha for `entity_emissive_alpha`; blocks keep alpha 255.
  */
-function atlasFor(bones, { emissiveAlpha }) {
+function atlasFor(bones, { emissiveAlpha, alpha: fixedAlpha }) {
   const keys = [];
   const index = new Map();
   for (const bone of bones) {
@@ -158,7 +158,7 @@ function atlasFor(bones, { emissiveAlpha }) {
     const [paint, glow] = key.split('|');
     const painter = PAINTS[paint];
     if (!painter) throw new Error(`unknown paint ${paint}`);
-    const alpha = emissiveAlpha ? 255 - Math.round(Number(glow) * 110) : 255;
+    const alpha = fixedAlpha ?? (emissiveAlpha ? 255 - Math.round(Number(glow) * 110) : 255);
     const x0 = (i % COLUMNS) * SWATCH;
     const y0 = Math.floor(i / COLUMNS) * SWATCH;
     for (let y = 0; y < SWATCH; y++) {
@@ -294,58 +294,6 @@ const flap = (degrees, radPerSec, sign) => `${sign < 0 ? '-' : ''}math.sin(query
 // =====================================================================
 // Mobs
 // =====================================================================
-
-// ---------- Floatato: Angel ----------
-// The mockup body without its face (the texture carries the character
-// instead), big three-layer feather wings, and a spinning golden halo.
-// The golden Floatato is the same model with the gold texture.
-function floatatoBones(skin, dark) {
-  const bigWing = (sign) => [
-    [sign > 0 ? 3 : -8, 6, -0.5, 5, 4, 1, 'cloud'],
-    [sign > 0 ? 3 : -10, 8, -0.4, 7, 2, 0.8, 'white'],
-    [sign > 0 ? 7 : -11, 9.5, -0.3, 4, 1.5, 0.6, 'cloudS'],
-  ];
-  return [
-    { name: 'root', pivot: [0, 0, 0], cubes: [] },
-    {
-      name: 'body',
-      parent: 'root',
-      pivot: [0, 6, 0],
-      cubes: [
-        [-3, 3, -3, 6, 7, 6, skin],
-        [-2.5, 2.5, -2.5, 5, 0.5, 5, dark],
-        [-3.3, 5, -1, 0.3, 2, 2, dark],
-        [2, 9.2, 1, 1, 0.8, 1, dark],
-      ],
-    },
-    { name: 'wing_left', parent: 'body', pivot: [3, 7.5, 0], cubes: bigWing(1) },
-    { name: 'wing_right', parent: 'body', pivot: [-3, 7.5, 0], cubes: bigWing(-1) },
-    { name: 'halo', parent: 'root', pivot: [0, 12, 0], cubes: ring(2.6, 12, 12, 0.7, 'gold', 0.8) },
-  ];
-}
-{
-  const plain = geometry('geometry.steveo_floatato', floatatoBones('potato', 'potatoD'), { emissiveAlpha: true });
-  // The golden texture must have the same layout, so it is painted from the
-  // same bones with the gold paints swapped in; the swatch order is unchanged.
-  const golden = geometry('geometry.steveo_floatato', floatatoBones('golden', 'goldenD'), { emissiveAlpha: true });
-  writeJson('resource_pack/models/entity/floatato.geo.json', plain.file);
-  writeFile('resource_pack/textures/entity/floatato/floatato.png', plain.atlas.png());
-  writeFile('resource_pack/textures/entity/floatato/floatato_golden.png', golden.atlas.png());
-  writeJson('resource_pack/animations/floatato.animation.json', {
-    format_version: '1.8.0',
-    animations: {
-      'animation.steveo_floatato.float': {
-        loop: true,
-        bones: {
-          root: { position: [0, bob(0.6, 2.2), 0] },
-          wing_left: { rotation: [0, 0, flap(28, 7, 1)] },
-          wing_right: { rotation: [0, 0, flap(28, 7, -1)] },
-          halo: { rotation: [0, spin(2), 0] },
-        },
-      },
-    },
-  });
-}
 
 // ---------- Charge: Spark Orb ----------
 // A glowing wind core with eyes, circled by three orbits of sparks. The
@@ -487,8 +435,8 @@ writeJson('resource_pack/render_controllers/cloud_mobs.render_controllers.json',
 // hovering parts are placed at one moment of their motion.
 const BLOCK = { emissiveAlpha: false, blockGlow: true, formatVersion: '1.16.0' };
 
-function writeBlock(name, bones) {
-  const g = geometry(`geometry.steveo_${name}`, bones, BLOCK);
+function writeBlock(name, bones, extra = {}) {
+  const g = geometry(`geometry.steveo_${name}`, bones, { ...BLOCK, ...extra });
   writeJson(`resource_pack/models/blocks/${name}.geo.json`, g.file);
   writeFile(`resource_pack/textures/blocks/${name}.png`, g.atlas.png());
 }
@@ -512,18 +460,22 @@ writeBlock('cloud_portal', [
 ]);
 
 // ---------- Cloud Block: Puffy ----------
-// A cube with soft lumps bulging from every face. Each bulge is its own bone
-// so block culling rules can drop it, with the core face behind it, when a
-// neighbour covers that side (see block_culling/cloud_block.json).
-writeBlock('cloud_block', [
-  { name: 'core', pivot: [0, 0, 0], cubes: [[-7, 1, -7, 14, 14, 14, 'cloud']] },
-  { name: 'bulge_west', pivot: [0, 0, 0], cubes: [[-8, 3, -5, 1, 10, 10, 'cloud']] },
-  { name: 'bulge_east', pivot: [0, 0, 0], cubes: [[7, 4, -6, 1, 9, 9, 'cloudS']] },
-  { name: 'bulge_north', pivot: [0, 0, 0], cubes: [[-5, 3, -8, 10, 10, 1, 'cloud']] },
-  { name: 'bulge_south', pivot: [0, 0, 0], cubes: [[-6, 4, 7, 9, 9, 1, 'cloudS']] },
-  { name: 'bulge_up', pivot: [0, 0, 0], cubes: [[-5, 15, -4, 10, 1, 8, 'cloud'], [-4, 15, -6, 6, 1, 2, 'cloud']] },
-  { name: 'bulge_down', pivot: [0, 0, 0], cubes: [[-6, 0, -6, 12, 1, 12, 'cloudS']] },
-]);
+// A translucent cube with soft lumps bulging from every face. Each bulge is
+// its own bone so block culling rules can drop it, with the core face behind
+// it, when a neighbour covers that side (see block_culling/cloud_block.json).
+writeBlock(
+  'cloud_block',
+  [
+    { name: 'core', pivot: [0, 0, 0], cubes: [[-7, 1, -7, 14, 14, 14, 'cloud']] },
+    { name: 'bulge_west', pivot: [0, 0, 0], cubes: [[-8, 3, -5, 1, 10, 10, 'cloud']] },
+    { name: 'bulge_east', pivot: [0, 0, 0], cubes: [[7, 4, -6, 1, 9, 9, 'cloudS']] },
+    { name: 'bulge_north', pivot: [0, 0, 0], cubes: [[-5, 3, -8, 10, 10, 1, 'cloud']] },
+    { name: 'bulge_south', pivot: [0, 0, 0], cubes: [[-6, 4, 7, 9, 9, 1, 'cloudS']] },
+    { name: 'bulge_up', pivot: [0, 0, 0], cubes: [[-5, 15, -4, 10, 1, 8, 'cloud'], [-4, 15, -6, 6, 1, 2, 'cloud']] },
+    { name: 'bulge_down', pivot: [0, 0, 0], cubes: [[-6, 0, -6, 12, 1, 12, 'cloudS']] },
+  ],
+  { alpha: 190 },
+);
 {
   const DIRECTIONS = ['west', 'east', 'north', 'south', 'up', 'down'];
   const rules = [];
@@ -541,6 +493,45 @@ writeBlock('cloud_block', [
     },
   });
 }
+
+// ---------- Floatato: Puffy Potato Cloud ----------
+// Same puffy cloud-block silhouette as Cloud Block, with a mottled potato
+// core, cloud puffs cradling the underside and sides, dark potato dimples,
+// and a small glowing golden halo hovering just above the top.
+writeBlock('floatato', [
+  {
+    name: 'core',
+    pivot: [0, 0, 0],
+    cubes: [
+      [-7, 1, -7, 14, 14, 14, 'potato'],
+      [-5, 15, -4, 10, 1, 8, 'potato'],
+      [-4, 15, -6, 6, 1, 2, 'potato'],
+      [-8, 5, -5, 1, 8, 9, 'potato'],
+      [7, 6, -5, 1, 7, 8, 'potato'],
+      [-5, 5, -8, 9, 8, 1, 'potato'],
+      [-5, 6, 7, 8, 7, 1, 'potato'],
+      [-7.4, 9, -2, 0.6, 2, 2, 'potatoD'],
+      [6.8, 11, 1, 0.6, 2, 2, 'potatoD'],
+      [1, 15.2, 2, 2, 1, 2, 'potatoD'],
+    ],
+  },
+  {
+    name: 'cloud_puffs',
+    pivot: [0, 0, 0],
+    cubes: [
+      [-6, 0, -6, 12, 1, 12, 'cloudS'],
+      [-8, 1, -5, 1, 4, 10, 'cloud'],
+      [7, 1, -6, 1, 5, 10, 'cloudS'],
+      [-5, 1, -8, 10, 4, 1, 'cloud'],
+      [-6, 1, 7, 10, 5, 1, 'cloudS'],
+    ],
+  },
+  {
+    name: 'halo',
+    pivot: [0, 17.5, 0],
+    cubes: ring(3.5, 17.5, 10, 0.9, 'gold', 0.8),
+  },
+]);
 
 // ---------- Gust Pad: Fan Vent ----------
 // A steel frame with a fan and wind streaks rushing up out of it.

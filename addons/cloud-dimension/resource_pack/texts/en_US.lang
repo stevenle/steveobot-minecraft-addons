@@ -4,16 +4,15 @@
 
 tile.steveo:cloud_portal.name=Cloud Portal
 tile.steveo:cloud_block.name=Cloud Block
+tile.steveo:floatato.name=Floatato
 tile.steveo:gust_pad.name=Gust Pad
 tile.steveo:storm_altar.name=Storm Altar
 
 item.steveo:cloud_staff.name=Cloud Staff
 item.steveo:storm_crystal.name=Storm Crystal
 
-entity.steveo:floatato.name=Floatato
 entity.steveo:charge.name=Charge
 entity.steveo:nimbus_king.name=Nimbus King
-item.spawn_egg.entity.steveo:floatato.name=Spawn Floatato
 item.spawn_egg.entity.steveo:charge.name=Spawn Charge
 item.spawn_egg.entity.steveo:nimbus_king.name=Spawn Nimbus King
 
@@ -39,16 +38,9 @@ clouds.king.defeated.subtitle=The Nimbus King dropped the Cloud Staff
 clouds.staff.lore=§bFires a wind charge
 clouds.staff.lore_cooldown=§7Rests 1.5 seconds between shots
 
-clouds.floatato.tamed=The Floatato is yours! It will follow you, and catch you if you fall.
-clouds.floatato.golden.title=GOLDEN FLOATATO!
-clouds.floatato.golden.subtitle=The rarest potato in the sky
-clouds.floatato.caught=Your Floatato caught you!
-clouds.floatato.caught_golden=Your Golden Floatato caught you!
-
-clouds.debug.help=Usage: /scriptevent steveo:clouds <check|go|home|castle|arena|build|rebuild [start|start_pad|chain|castle]|boss|floatato [golden]|floatatoes|padpower [forward up]|portal|pad|crystal|staff>
+clouds.debug.help=Usage: /scriptevent steveo:clouds <check|go|home|castle|arena|build|rebuild [start|start_pad|chain|castle]|boss|floatato|floatatoes|padpower [forward up]|portal|pad|crystal|staff>
 clouds.debug.check=Load check: %s
 clouds.debug.rebuilt=Rebuilt: %s
-clouds.debug.spawned=Spawned a %s.
 clouds.debug.case=Floatatoes in the glass case: %s
 clouds.debug.padpower=Gust Pad power: forward %s, up %s. Set it with: /scriptevent steveo:clouds padpower <forward> <up>
 clouds.debug.error=That failed: %s

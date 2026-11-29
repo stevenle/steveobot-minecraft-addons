@@ -26,11 +26,11 @@ import { createLogger } from '@shared/log';
 
 import { installBosses, summonKing, tickBosses, useAltar } from './boss';
 import { buildNote, buildPending, forget, isBuilding, progress, sectionDone, whenCastleBuilt } from './build';
-import { bringAlong, floatatoesOf, installFloatatoes } from './floatato';
+import { installFloatatoes } from './floatato';
 import {
   ARENA,
   ARRIVAL,
-  CASE_CENTER,
+  CASE,
   CASTLE_GATE,
   CHARGE,
   CLOUD_BLOCK,
@@ -148,7 +148,6 @@ async function goUp(player: Player, from: Vector3): Promise<void> {
   cool(player);
   try {
     saveReturnPoint(player, from);
-    const pets = floatatoesOf(player, 24);
     if (!sectionDone('start')) {
       say(player, 'clouds.building');
       // Hold the player safely high on Slow Falling in case ticking areas
@@ -165,7 +164,6 @@ async function goUp(player: Player, from: Vector3): Promise<void> {
     }
     if (!player.isValid) return;
     player.teleport(ARRIVAL, { dimension, facingLocation: { x: HOME_PORTAL.x + 0.5, y: ARRIVAL.y, z: HOME_PORTAL.z + 0.5 } });
-    bringAlong(pets, dimension, ARRIVAL);
     cool(player);
     player.onScreenDisplay.setTitle({ translate: 'clouds.arrive.title' }, {
       subtitle: { translate: 'clouds.arrive.subtitle' },
@@ -197,14 +195,12 @@ function goHome(player: Player, fell: boolean): void {
   } catch {
     dimension = world.getDimension('minecraft:overworld');
   }
-  const pets = floatatoesOf(player, 48);
   cool(player);
   const top = dimension.heightRange.max - 2;
   const y = fell ? Math.min(point.y + 40, top) : point.y;
   player.addEffect('slow_falling', fell ? SLOW_FALL_TICKS : 100, { showParticles: false });
   const to = { x: point.x, y, z: point.z };
   player.teleport(to, { dimension });
-  bringAlong(pets, dimension, to);
   say(player, fell ? 'clouds.fell' : 'clouds.home');
 }
 
@@ -330,9 +326,9 @@ function loadCheck(): string {
   } else {
     parts.push(`dimension MISSING${registerError ? ` (${registerError})` : ''}`);
   }
-  const blocks = [PORTAL_BLOCK, CLOUD_BLOCK, GUST_PAD, STORM_ALTAR].filter((id) => !BlockTypes.get(id));
+  const blocks = [PORTAL_BLOCK, CLOUD_BLOCK, GUST_PAD, STORM_ALTAR, FLOATATO].filter((id) => !BlockTypes.get(id));
   parts.push(blocks.length ? `blocks MISSING ${blocks.join(' ')}` : 'blocks ok');
-  const entities = [FLOATATO, CHARGE, NIMBUS_KING].filter((id) => !EntityTypes.get(id));
+  const entities = [CHARGE, NIMBUS_KING].filter((id) => !EntityTypes.get(id));
   parts.push(entities.length ? `entities MISSING ${entities.join(' ')}` : 'entities ok');
   parts.push(progress());
   parts.push(buildNote);
@@ -395,16 +391,24 @@ async function debug(player: Player, command: string): Promise<void> {
       if (!dimension) throw new Error('the dimension did not load');
       summonKing(dimension);
       return;
-    case 'floatato': {
-      const f = player.dimension.spawnEntity(FLOATATO, player.location);
-      if (arg === 'golden') f.triggerEvent('steveo:make_golden');
-      say(player, 'clouds.debug.spawned', 'Floatato');
+    case 'floatato':
+      give(player, FLOATATO);
       return;
-    }
     case 'floatatoes': {
       if (!dimension) throw new Error('the dimension did not load');
-      const near = dimension.getEntities({ type: FLOATATO, location: CASE_CENTER, maxDistance: 4 }).length;
-      say(player, 'clouds.debug.case', String(near));
+      let count = 0;
+      for (let x = CASE.x0; x <= CASE.x1; x++) {
+        for (let y = CASE.y0; y <= CASE.y1; y++) {
+          for (let z = CASE.z0; z <= CASE.z1; z++) {
+            try {
+              if (dimension.getBlock({ x, y, z })?.typeId === FLOATATO) count++;
+            } catch {
+              // Unloaded chunk.
+            }
+          }
+        }
+      }
+      say(player, 'clouds.debug.case', String(count));
       return;
     }
     case 'padpower': {

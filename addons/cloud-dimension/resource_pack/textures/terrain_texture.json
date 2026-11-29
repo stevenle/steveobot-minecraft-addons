@@ -10,6 +10,9 @@
     "steveo_cloud_block": {
       "textures": "textures/blocks/cloud_block"
     },
+    "steveo_floatato": {
+      "textures": "textures/blocks/floatato"
+    },
     "steveo_gust_pad": {
       "textures": "textures/blocks/gust_pad"
     },

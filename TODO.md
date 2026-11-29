@@ -76,7 +76,7 @@ never removes anything, so:
   - [ ] Island chain with Gust Pads (launch strength may need tuning with
         `/scriptevent steveo:clouds padpower`)
   - [ ] Sky Castle with Charge minions in the courtyard and tower chests
-  - [ ] Floatatoes in the glass case: tame with a potato, follow, catch falls
+  - [ ] Floatatoes in the glass case: cloud blocks that can be placed in mid-air
   - [ ] Nimbus King: 1500 HP, boss bar, volleys, summons Charges, Storm Altar
   - [ ] Cloud Staff: wind charge, 3 second cooldown
 
