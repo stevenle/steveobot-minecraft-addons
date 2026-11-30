@@ -26,8 +26,8 @@
         "controller.render.steveo_viking_bot"
       ],
       "spawn_egg": {
-        "base_color": "#8B93A0",
-        "overlay_color": "#F07818"
+        "base_color": "#4AA4DC",
+        "overlay_color": "#F29AB0"
       }
     }
   }

@@ -24,8 +24,8 @@
         "controller.render.steveo_rocket_robo"
       ],
       "spawn_egg": {
-        "base_color": "#BAC2CE",
-        "overlay_color": "#28D8E8"
+        "base_color": "#0098E0",
+        "overlay_color": "#F29AB0"
       }
     }
   }
