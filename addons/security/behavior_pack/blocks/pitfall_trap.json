@@ -1,0 +1,61 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "steveo:pitfall_trap",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "steveo:open": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.steveo:pitfall_trap.name",
+      "minecraft:geometry": "geometry.steveo_pitfall_trap",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "steveo_pitfall_trap",
+          "render_method": "opaque"
+        },
+        "glow": {
+          "texture": "steveo_pitfall_trap",
+          "render_method": "opaque",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [-8, 0, -8],
+        "size": [16, 3, 16]
+      },
+      "minecraft:selection_box": {
+        "origin": [-8, 0, -8],
+        "size": [16, 3, 16]
+      },
+      "minecraft:map_color": "#B48C58",
+      "minecraft:light_emission": 1,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 4
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.7
+      },
+      "minecraft:tick": {
+        "interval_range": [5, 5],
+        "looping": true
+      },
+      "steveo:pitfall_trap": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('steveo:open')",
+        "components": {
+          "minecraft:geometry": "geometry.steveo_pitfall_trap_open",
+          "minecraft:collision_box": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "steveo:sentry_turret",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": ["minecraft:cardinal_direction"],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "steveo:active": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.steveo:sentry_turret.name",
+      "minecraft:geometry": "geometry.steveo_sentry_turret",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "steveo_sentry_turret",
+          "render_method": "opaque"
+        },
+        "glow": {
+          "texture": "steveo_sentry_turret",
+          "render_method": "opaque",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [-6, 0, -6],
+        "size": [12, 13, 12]
+      },
+      "minecraft:selection_box": {
+        "origin": [-7, 0, -7],
+        "size": [14, 14, 14]
+      },
+      "minecraft:map_color": "#495261",
+      "minecraft:light_emission": 3,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.2
+      },
+      "minecraft:tick": {
+        "interval_range": [8, 8],
+        "looping": true
+      },
+      "steveo:sentry_turret": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": { "minecraft:transformation": { "rotation": [0, 0, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": { "minecraft:transformation": { "rotation": [0, 90, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": { "minecraft:transformation": { "rotation": [0, 180, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": { "minecraft:transformation": { "rotation": [0, -90, 0] } }
+      },
+      {
+        "condition": "q.block_state('steveo:active')",
+        "components": {
+          "minecraft:geometry": "geometry.steveo_sentry_turret_firing",
+          "minecraft:light_emission": 9
+        }
+      }
+    ]
+  }
+}

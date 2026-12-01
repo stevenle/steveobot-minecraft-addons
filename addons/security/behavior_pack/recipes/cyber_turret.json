@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:cyber_turret_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "QRQ",
+      "RBR",
+      "I I"
+    ],
+    "key": {
+      "Q": { "item": "minecraft:quartz" },
+      "R": { "item": "minecraft:redstone" },
+      "B": { "item": "minecraft:redstone_block" },
+      "I": { "item": "minecraft:iron_ingot" }
+    },
+    "unlock": [{ "item": "minecraft:quartz" }],
+    "result": { "item": "steveo:cyber_turret", "count": 1 }
+  }
+}

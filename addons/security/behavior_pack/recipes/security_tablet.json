@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:security_tablet_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "  T",
+      "IGI",
+      "IRI"
+    ],
+    "key": {
+      "T": { "item": "minecraft:redstone_torch" },
+      "I": { "item": "minecraft:iron_ingot" },
+      "G": { "item": "minecraft:glass_pane" },
+      "R": { "item": "minecraft:redstone" }
+    },
+    "unlock": [{ "item": "minecraft:redstone" }],
+    "result": { "item": "steveo:security_tablet", "count": 1 }
+  }
+}

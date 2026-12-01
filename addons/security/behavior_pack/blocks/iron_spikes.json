@@ -1,0 +1,65 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "steveo:iron_spikes",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "steveo:active": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.steveo:iron_spikes.name",
+      "minecraft:geometry": "geometry.steveo_iron_spikes",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "steveo_iron_spikes",
+          "render_method": "opaque"
+        },
+        "glow": {
+          "texture": "steveo_iron_spikes",
+          "render_method": "opaque",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [-8, 0, -8],
+        "size": [16, 2, 16]
+      },
+      "minecraft:selection_box": {
+        "origin": [-8, 0, -8],
+        "size": [16, 4, 16]
+      },
+      "minecraft:map_color": "#495261",
+      "minecraft:light_emission": 1,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.9
+      },
+      "minecraft:tick": {
+        "interval_range": [6, 6],
+        "looping": true
+      },
+      "steveo:iron_spikes": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('steveo:active')",
+        "components": {
+          "minecraft:geometry": "geometry.steveo_iron_spikes_active",
+          "minecraft:selection_box": {
+            "origin": [-8, 0, -8],
+            "size": [16, 11, 16]
+          },
+          "minecraft:light_emission": 3
+        }
+      }
+    ]
+  }
+}

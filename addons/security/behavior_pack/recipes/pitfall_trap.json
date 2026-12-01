@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:pitfall_trap_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "TTT",
+      "IRI"
+    ],
+    "key": {
+      "T": { "item": "minecraft:trapdoor" },
+      "I": { "item": "minecraft:iron_ingot" },
+      "R": { "item": "minecraft:redstone" }
+    },
+    "unlock": [{ "item": "minecraft:redstone" }],
+    "result": { "item": "steveo:pitfall_trap", "count": 2 }
+  }
+}
