@@ -16,17 +16,25 @@
     },
     "components": {
       "minecraft:type_family": { "family": ["steveo_mega_robot", "steveo_robot", "monster", "mob"] },
-      "minecraft:health": { "value": 28, "max": 28 },
-      "minecraft:attack": { "damage": 4 },
+      "minecraft:health": { "value": 60, "max": 60 },
+      "minecraft:attack": { "damage": 6 },
       "minecraft:collision_box": { "width": 0.75, "height": 1.8 },
-      "minecraft:movement": { "value": 0.26 },
+      "minecraft:movement": { "value": 0.27 },
       "minecraft:movement.basic": {},
-      "minecraft:navigation.walk": { "can_path_over_water": true, "avoid_damage_blocks": true },
+      "minecraft:navigation.walk": { "can_path_over_water": true, "avoid_damage_blocks": false },
       "minecraft:jump.static": {},
       "minecraft:can_climb": {},
       "minecraft:physics": {},
       "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
-      "minecraft:knockback_resistance": { "value": 0.25 },
+      "minecraft:knockback_resistance": { "value": 0.5 },
+      "minecraft:fire_immune": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          { "cause": "fire", "deals_damage": false },
+          { "cause": "fire_tick", "deals_damage": false },
+          { "cause": "lava", "deals_damage": false }
+        ]
+      },
       "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0, "breathes_water": true },
       "minecraft:nameable": {},
       "minecraft:follow_range": { "value": 22, "max": 22 },
@@ -41,7 +49,8 @@
         "must_see": true,
         "reselect_targets": true,
         "entity_types": [
-          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 22 }
+          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 22 },
+          { "filters": { "test": "is_family", "subject": "other", "value": "steveo_singing_dog" }, "max_dist": 22 }
         ]
       },
       "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.9 },

@@ -20,8 +20,11 @@ import {
   say,
   scale,
   SINGING_DOG,
+  SMART_BOT,
   SUPER_RABBIT_BOSS,
+  VACU_BOT,
   VIKING_BOT,
+  ZOOM_BOT,
 } from './common';
 import './factory';
 import './mobs';
@@ -43,6 +46,9 @@ const SPAWN_COMMANDS: Record<string, string> = {
   robo_rabbit_boy: ROBO_RABBIT_BOY,
   super_rabbit_boss: SUPER_RABBIT_BOSS,
   mega_robo: MEGA_ROBO,
+  zoom_bot: ZOOM_BOT,
+  smart_bot: SMART_BOT,
+  vacu_bot: VACU_BOT,
 };
 
 function inFront(player: Player, distance: number): Vector3 {

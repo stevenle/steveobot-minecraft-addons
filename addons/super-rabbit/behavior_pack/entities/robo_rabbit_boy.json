@@ -18,6 +18,7 @@
       "minecraft:physics": {},
       "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
       "minecraft:knockback_resistance": { "value": 0.35 },
+      "minecraft:fire_immune": {},
       "minecraft:persistent": {},
       "minecraft:nameable": {},
       "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0, "breathes_water": true },
@@ -30,7 +31,10 @@
       },
       "minecraft:damage_sensor": {
         "triggers": [
-          { "cause": "fall", "deals_damage": false }
+          { "cause": "fall", "deals_damage": false },
+          { "cause": "fire", "deals_damage": false },
+          { "cause": "fire_tick", "deals_damage": false },
+          { "cause": "lava", "deals_damage": false }
         ]
       },
       "minecraft:follow_range": { "value": 28, "max": 28 },

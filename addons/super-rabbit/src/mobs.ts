@@ -28,10 +28,13 @@ import {
   ROCKET_ROBO,
   say,
   SINGING_DOG,
+  SMART_BOT,
   sub,
   SUPER_RABBIT_BOSS,
+  VACU_BOT,
   VIKING_BOT,
   yaw,
+  ZOOM_BOT,
 } from './common';
 
 const AI_INTERVAL = 10;
@@ -209,6 +212,73 @@ function tickMegaRobo(boss: Entity, tick: number): void {
   boss.dimension.playSound('mob.ghast.fireball', from, { volume: 1.5, pitch: 0.65 });
 }
 
+function tickZoomBot(boss: Entity, tick: number): void {
+  boss.dimension.spawnParticle('minecraft:basic_smoke_particle', add(boss.location, { x: 0, y: 0.4, z: 0 }));
+  if (tick < (nextAction.get(boss.id) ?? 0)) return;
+  const target = nearestPlayer(boss, 24);
+  if (!target) return;
+  nextAction.set(boss.id, tick + 40 + Math.floor(Math.random() * 15));
+  const dir = normalize(sub(target.location, boss.location));
+  boss.applyKnockback({ x: dir.x * 1.65, z: dir.z * 1.65 }, 0.32);
+  boss.dimension.spawnParticle('minecraft:basic_flame_particle', add(boss.location, { x: 0, y: 0.6, z: 0 }));
+  boss.dimension.playSound('mob.blaze.shoot', boss.location, { volume: 1.1, pitch: 1.6 });
+}
+
+function tickSmartBot(boss: Entity, tick: number): void {
+  if (tick < (nextAction.get(boss.id) ?? 0)) return;
+  const target = nearestPlayer(boss, 24);
+  if (!target) return;
+  nextAction.set(boss.id, tick + 65 + Math.floor(Math.random() * 20));
+
+  const d = dist(target.location, boss.location);
+  // Tactical blink away if a player crowds Smart Bot
+  if (d < 4.5) {
+    const away = normalize({ x: boss.location.x - target.location.x, y: 0, z: boss.location.z - target.location.z });
+    const dest = {
+      x: Math.floor(boss.location.x + away.x * 6) + 0.5,
+      y: Math.floor(boss.location.y),
+      z: Math.floor(boss.location.z + away.z * 6) + 0.5,
+    };
+    const feetBlock = boss.dimension.getBlock({ x: Math.floor(dest.x), y: dest.y, z: Math.floor(dest.z) });
+    const headBlock = boss.dimension.getBlock({ x: Math.floor(dest.x), y: dest.y + 1, z: Math.floor(dest.z) });
+    if (feetBlock?.isAir && headBlock?.isAir) {
+      boss.dimension.spawnParticle('minecraft:dragon_breath_trail', add(boss.location, { x: 0, y: 1, z: 0 }));
+      boss.teleport(dest);
+      boss.dimension.playSound('mob.endermen.portal', dest, { volume: 1.2, pitch: 1.2 });
+      boss.dimension.spawnParticle('minecraft:dragon_breath_trail', add(dest, { x: 0, y: 1, z: 0 }));
+      return;
+    }
+  }
+
+  // Otherwise fire a precise 3-bolt tactical spread
+  const from = boss.getHeadLocation();
+  const aim = normalize(sub(add(target.location, { x: 0, y: 1, z: 0 }), from));
+  for (const angle of [-12, 0, 12]) {
+    launchBolt(boss, add(from, aim), yaw(aim, angle), { speed: 0.72, damage: 5, splashRadius: 0, maxTicks: 45 });
+  }
+  boss.dimension.playSound('random.orb', from, { volume: 1.2, pitch: 1.5 });
+}
+
+function tickVacuBot(boss: Entity, tick: number): void {
+  if (tick < (nextAction.get(boss.id) ?? 0)) return;
+  const targets = boss.dimension
+    .getPlayers({ location: boss.location, maxDistance: 11 })
+    .filter(isVulnerable);
+  if (targets.length === 0) return;
+  nextAction.set(boss.id, tick + 55 + Math.floor(Math.random() * 20));
+
+  const mouth = add(boss.location, { x: 0, y: 1.1, z: 0 });
+  boss.dimension.playSound('mob.enderdragon.flap', mouth, { volume: 1.4, pitch: 1.5 });
+  boss.dimension.spawnParticle('minecraft:basic_smoke_particle', mouth);
+  for (const player of targets) {
+    const d = dist(player.location, boss.location);
+    if (d < 2.2) continue;
+    const pull = normalize({ x: boss.location.x - player.location.x, y: 0, z: boss.location.z - player.location.z });
+    player.applyKnockback({ x: pull.x * 1.25, z: pull.z * 1.25 }, 0.28);
+    boss.dimension.spawnParticle('minecraft:basic_smoke_particle', add(player.location, { x: 0, y: 1, z: 0 }));
+  }
+}
+
 // ---------- Main AI loop ----------
 
 system.runInterval(() => {
@@ -231,6 +301,9 @@ system.runInterval(() => {
     runAll(ROBO_RABBIT_BOY, tickRoboRabbitBoy);
     runAll(SUPER_RABBIT_BOSS, tickSuperRabbitBoss);
     runAll(MEGA_ROBO, tickMegaRobo);
+    runAll(ZOOM_BOT, tickZoomBot);
+    runAll(SMART_BOT, tickSmartBot);
+    runAll(VACU_BOT, tickVacuBot);
   });
 }, AI_INTERVAL);
 
@@ -240,6 +313,9 @@ const BOSS_NAMES: Record<string, string> = {
   [BILLIP]: 'Billip',
   [SUPER_RABBIT_BOSS]: 'Super Rabbit Boss',
   [MEGA_ROBO]: 'Mega-Robo',
+  [ZOOM_BOT]: 'Zoom Bot',
+  [SMART_BOT]: 'Smart Bot',
+  [VACU_BOT]: 'Vacu Bot',
   [KING_VIKING]: 'King Viking',
 };
 

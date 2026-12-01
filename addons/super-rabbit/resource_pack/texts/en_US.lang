@@ -9,6 +9,9 @@ entity.steveo:robo_rabbit_boy.name=Robo-Rabbit Boy
 entity.steveo:super_rabbit_boss.name=Super Rabbit Boss
 entity.steveo:mega_robot.name=Mega Robot
 entity.steveo:mega_robo.name=Mega-Robo
+entity.steveo:zoom_bot.name=Zoom Bot
+entity.steveo:smart_bot.name=Smart Bot
+entity.steveo:vacu_bot.name=Vacu Bot
 entity.steveo:boom_bolt.name=Boom Bolt
 
 item.spawn_egg.entity.steveo:singing_dog.name=Spawn Singing Dog
@@ -22,6 +25,9 @@ item.spawn_egg.entity.steveo:robo_rabbit_boy.name=Spawn Robo-Rabbit Boy
 item.spawn_egg.entity.steveo:super_rabbit_boss.name=Spawn Super Rabbit Boss
 item.spawn_egg.entity.steveo:mega_robot.name=Spawn Mega Robot
 item.spawn_egg.entity.steveo:mega_robo.name=Spawn Mega-Robo
+item.spawn_egg.entity.steveo:zoom_bot.name=Spawn Zoom Bot
+item.spawn_egg.entity.steveo:smart_bot.name=Spawn Smart Bot
+item.spawn_egg.entity.steveo:vacu_bot.name=Spawn Vacu Bot
 
 tile.steveo:boss_pad_1.name=Floor 1 Boss Pad (Robot Squad)
 tile.steveo:boss_pad_2.name=Floor 2 Boss Pad (Billip)
@@ -40,4 +46,4 @@ super_rabbit.boss.defeated=%1 has been defeated!
 super_rabbit.debug.placed.factory=Placed the Boom Boom Factory in front of you! Climb all 5 floors!
 super_rabbit.debug.failed=Could not run command: %1
 super_rabbit.debug.status=Nearby: %1 Singing Dogs, %2 Robots, %3 King Vikings, %4 Crew Bosses, %5 Boom Bolts.
-super_rabbit.debug.help=Usage: /scriptevent steveo:super_rabbit <factory|singing_dog|viking_bot|robo_crab|robo_lizard|rocket_robo|mega_robot|king_viking|billip|robo_rabbit_boy|super_rabbit_boss|mega_robo|status>
+super_rabbit.debug.help=Usage: /scriptevent steveo:super_rabbit <factory|singing_dog|viking_bot|robo_crab|robo_lizard|rocket_robo|mega_robot|king_viking|billip|robo_rabbit_boy|super_rabbit_boss|mega_robo|zoom_bot|smart_bot|vacu_bot|status>

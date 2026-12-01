@@ -19,15 +19,18 @@ Spawn naturally at night on the surface and via spawn eggs in Creative.
 | **Robo-Crab** | 22 | Sturdy armored crab robot with knockback resistance. |
 | **Robo-Lizard** | 16 | Fast ambush robot that darts in and spits energy bolts. |
 | **Rocket-Robo** | 16 | Hovering jetpack robot with flame particles and thruster hops. |
-| **Mega Robot** | 28 | Book-accurate boxy Red & Teal robots with top antennas and black stick limbs; spawn in squads at night. |
+| **Mega Robot** | 60 | Book-accurate boxy Red & Teal robots with top antennas and black stick limbs; fire-resistant and spawn in squads at night. |
 
 ### Bosses
-Harder bosses with named boss bars — spawn via Creative spawn eggs or by climbing the **Boom Boom Factory**.
+Harder, fire-resistant bosses with named boss bars — spawn via Creative spawn eggs or by climbing the **Boom Boom Factory**.
 
 | Boss | Health | Boom Boom Factory Floor | Signature Move |
 |---|---|---|---|
 | **Billip** | 90 | Floor 2 — All-Stars Arena | Yellow cube boxer with red boxing gloves (*Super Rabbit All-Stars!*). Hitting a player inflicts **Slowness II** (draining their super speed/power). |
+| **Zoom Bot** | 100 | Spawn egg | Blazing-fast electric-blue speedster robot boss that performs **Turbo Zoom Dashes** with flame/smoke trails. |
 | **Super Rabbit Boss** | 110 | Floor 3 — Shadow Lab | Giant dark corrupted rabbit that leaps at players for heavy melee hits. |
+| **Smart Bot** | 115 | Spawn egg | Giant-brained tactical genius robot that fires **3-bolt energy spreads** and **blinks away** when crowded. |
+| **Vacu Bot** | 125 | Spawn egg | Heavy industrial vacuum-cleaner robot that pulls nearby players inward with a **Mega Suction Vortex**. |
 | **Mega-Robo** | 130 | Floor 4 — Rocket Forge | Towering factory mech that fires explosive splash rockets (safe for blocks) and summons Viking-Bots below half health. |
 | **King Viking** | 160 | Floor 5 — Throne Room | The main boss! Shouts *"NO FUN ALLOWED!"*, fires Boom Bolts, and summons Viking-Bot guards. |
 
