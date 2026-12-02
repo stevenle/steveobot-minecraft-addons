@@ -40,10 +40,24 @@ or so, and chat says when the castle has appeared.
 
 ## Floatatoes
 
-Floating potato-cloud blocks, found only in the castle's glass case. Break the
-glass (it is normal glass) and mine them to take them home. Unlike ordinary
-blocks, a Floatato can be placed in mid-air with no supporting block — look into
-empty sky and use it to float one in front of you.
+Creamy-white potato-cloud blocks modelled on Java `24w14potato`'s Floatato.
+Unlike ordinary blocks, a Floatato can be placed **2 blocks away in mid-air**
+with no supporting block — look into empty sky and use it to start building
+anywhere.
+
+- **Obtaining:** Craft 8 Floatatoes by surrounding a **Ghast Tear** with 8
+  **Poisonous Potatoes** in a crafting table, mine the natural Floatato clouds
+  hovering over the void around Y=110 (~60 blocks each), or break the glass
+  case behind the Sky Castle throne (4 Floatatoes).
+- **Properties:** Opaque full cube, hardness and blast resistance `0.3`,
+  non-flammable, wool sounds, always drops itself, and mines fastest with a
+  **hoe**.
+
+```
+P P P      P = poisonous potato
+P G P      G = ghast tear
+P P P      -> 8 Floatatoes
+```
 
 ## The Nimbus King
 
@@ -77,15 +91,15 @@ The Nimbus King's and the Charge's behaviour is generated from the vanilla
 breeze by `assets/entities.mjs` (see that file), keeping its format version
 and component shapes.
 
-The models all come from `assets/models.mjs`: the blocks (Sky Gate portal,
-Puffy cloud, Floatato potato-cloud, Fan Vent pad, Cloud Throne altar), the mobs
+The 3D models come from `assets/models.mjs`: the blocks (Sky Gate portal,
+Puffy cloud, Fan Vent pad, Cloud Throne altar), the mobs
 (Spark Orb Charge, Breeze Emperor king) with their animations, and the Cloud
 Staff and Storm Crystal as 3D models in the hand. Each model maps onto its own
 atlas of painted swatches; glowing parts use a lower texture alpha on mobs and
 items (`entity_emissive_alpha`) and an undimmed material instance on blocks.
 The cloud block, placed in thousands, carries block culling rules so the
-lumps hidden by a neighbouring cloud block are not drawn. Item icons and the
-pack icon come from `assets/generate.mjs`.
+lumps hidden by a neighbouring cloud block are not drawn. Item icons, the
+16x16 Floatato block texture, and the pack icon come from `assets/generate.mjs`.
 
 ## Debug
 
@@ -97,7 +111,7 @@ pack icon come from `assets/generate.mjs`.
 | `go` / `home` | Travel without a portal. |
 | `castle` / `arena` | Teleport to the castle gate or the throne room. |
 | `build` | Finish building now. |
-| `rebuild [start\|start_pad\|chain\|castle]` | Build a section again (the castle's mobs are spawned again too). |
+| `rebuild [start\|start_pad\|chain\|castle\|floatato_clouds]` | Build a section again (the castle's mobs are spawned again too). |
 | `boss` | Call the Nimbus King without a crystal. |
 | `floatato` | Give yourself a Floatato block. |
 | `floatatoes` | Count the Floatatoes in the glass case. |

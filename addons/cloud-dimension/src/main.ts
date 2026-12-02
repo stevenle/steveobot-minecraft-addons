@@ -43,6 +43,7 @@ import {
   ISLAND,
   NIMBUS_KING,
   PORTAL_BLOCK,
+  SECTIONS,
   STORM_ALTAR,
   STORM_CRYSTAL,
 } from './layout';
@@ -97,7 +98,7 @@ function cloudDimension(): Dimension | undefined {
 /** Builds whatever is left, in the background, and tells explorers when the castle appears. */
 function buildInBackground(dimension: Dimension): void {
   if (isBuilding()) return;
-  if (['start_pad', 'chain', 'castle'].every(sectionDone)) return;
+  if (SECTIONS.every((s) => sectionDone(s.key))) return;
   buildPending(dimension).catch((err: unknown) => log.warn(`background build failed: ${errorText(err)}`));
 }
 
