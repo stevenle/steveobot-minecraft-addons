@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:cctv_camera_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "QQQ",
+      "GRO",
+      " I "
+    ],
+    "key": {
+      "Q": { "item": "minecraft:quartz" },
+      "G": { "item": "minecraft:glass_pane" },
+      "R": { "item": "minecraft:redstone" },
+      "O": { "item": "minecraft:observer" },
+      "I": { "item": "minecraft:iron_ingot" }
+    },
+    "unlock": [{ "item": "minecraft:redstone" }],
+    "result": { "item": "steveo:cctv_camera", "count": 1 }
+  }
+}

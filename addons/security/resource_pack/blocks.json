@@ -1,0 +1,13 @@
+{
+  "format_version": [1, 1, 0],
+  "steveo:sentry_turret": { "sound": "metal" },
+  "steveo:cyber_turret": { "sound": "metal" },
+  "steveo:iron_spikes": { "sound": "metal" },
+  "steveo:hazard_spikes": { "sound": "metal" },
+  "steveo:pitfall_trap": { "sound": "wood" },
+  "steveo:snare_trap": { "sound": "metal" },
+  "steveo:cctv_camera": { "sound": "metal" },
+  "steveo:sentinel_camera": { "sound": "metal" },
+  "steveo:security_monitor": { "sound": "metal" },
+  "steveo:security_terminal": { "sound": "metal" }
+}

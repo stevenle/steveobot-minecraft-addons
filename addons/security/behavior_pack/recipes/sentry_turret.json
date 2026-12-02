@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:sentry_turret_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "IRI",
+      "RBR",
+      "III"
+    ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "R": { "item": "minecraft:redstone" },
+      "B": { "item": "minecraft:redstone_block" }
+    },
+    "unlock": [{ "item": "minecraft:redstone" }],
+    "result": { "item": "steveo:sentry_turret", "count": 1 }
+  }
+}

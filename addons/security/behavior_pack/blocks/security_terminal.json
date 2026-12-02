@@ -1,0 +1,83 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "steveo:security_terminal",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": ["minecraft:cardinal_direction"],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "steveo:disarmed": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.steveo:security_terminal.name",
+      "minecraft:geometry": "geometry.steveo_security_terminal",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "steveo_security_terminal",
+          "render_method": "opaque"
+        },
+        "glow": {
+          "texture": "steveo_security_terminal",
+          "render_method": "opaque",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [-6, 2, 4],
+        "size": [12, 13, 4]
+      },
+      "minecraft:selection_box": {
+        "origin": [-6, 2, 4],
+        "size": [12, 13, 4]
+      },
+      "minecraft:map_color": "#262B35",
+      "minecraft:light_emission": 6,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 4
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.8
+      },
+      "minecraft:tick": {
+        "interval_range": [20, 20],
+        "looping": true
+      },
+      "steveo:security_terminal": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": { "minecraft:transformation": { "rotation": [0, 0, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": { "minecraft:transformation": { "rotation": [0, 90, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": { "minecraft:transformation": { "rotation": [0, 180, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": { "minecraft:transformation": { "rotation": [0, -90, 0] } }
+      },
+      {
+        "condition": "q.block_state('steveo:disarmed')",
+        "components": {
+          "minecraft:geometry": "geometry.steveo_security_terminal_disarmed",
+          "minecraft:light_emission": 4
+        }
+      }
+    ]
+  }
+}

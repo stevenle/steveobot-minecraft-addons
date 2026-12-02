@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:snare_trap_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "I I",
+      "CPC",
+      "III"
+    ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "C": { "item": "minecraft:copper_ingot" },
+      "P": { "item": "minecraft:stone_pressure_plate" }
+    },
+    "unlock": [{ "item": "minecraft:iron_ingot" }],
+    "result": { "item": "steveo:snare_trap", "count": 2 }
+  }
+}

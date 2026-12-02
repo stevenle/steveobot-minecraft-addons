@@ -1,0 +1,39 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.steveo_security_tablet.first_person": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            155,
+            -10
+          ],
+          "position": [
+            4,
+            2,
+            -2
+          ]
+        }
+      }
+    },
+    "animation.steveo_security_tablet.third_person": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            35,
+            0,
+            0
+          ],
+          "position": [
+            -6,
+            13,
+            -3
+          ]
+        }
+      }
+    }
+  }
+}

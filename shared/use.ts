@@ -18,8 +18,8 @@ const INTERACTIVE_BLOCKS: ReadonlySet<string> = new Set([
   'respawn_anchor', 'cauldron', 'flower_pot', 'ender_chest', 'decorated_pot', 'chiseled_bookshelf',
   'bell', 'lever', 'daylight_detector', 'daylight_detector_inverted', 'vault', 'dragon_egg',
   'command_block', 'chain_command_block', 'repeating_command_block', 'structure_block', 'jigsaw',
-  // Our own: super-enchantments' fountain opens a menu.
-  'enchantment_fountain',
+  // Our own: menus and terminals.
+  'enchantment_fountain', 'security_monitor', 'security_terminal',
 ]);
 
 /** Families of interactive blocks, matched on the end of the name: `oak_fence_gate`, `glow_frame`. */

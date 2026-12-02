@@ -1,0 +1,64 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "steveo:snare_trap",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "steveo:sprung": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.steveo:snare_trap.name",
+      "minecraft:geometry": "geometry.steveo_snare_trap",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "steveo_snare_trap",
+          "render_method": "opaque"
+        },
+        "glow": {
+          "texture": "steveo_snare_trap",
+          "render_method": "opaque",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [-7, 0, -7],
+        "size": [14, 2, 14]
+      },
+      "minecraft:selection_box": {
+        "origin": [-8, 0, -8],
+        "size": [16, 4, 16]
+      },
+      "minecraft:map_color": "#3F444E",
+      "minecraft:light_emission": 1,
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 5
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.9
+      },
+      "minecraft:tick": {
+        "interval_range": [5, 5],
+        "looping": true
+      },
+      "steveo:snare_trap": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('steveo:sprung')",
+        "components": {
+          "minecraft:geometry": "geometry.steveo_snare_trap_sprung",
+          "minecraft:selection_box": {
+            "origin": [-8, 0, -8],
+            "size": [16, 8, 16]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "resource_pack_name": "security",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "steveo_sentry_turret": {
+      "textures": "textures/blocks/sentry_turret"
+    },
+    "steveo_cyber_turret": {
+      "textures": "textures/blocks/cyber_turret"
+    },
+    "steveo_iron_spikes": {
+      "textures": "textures/blocks/iron_spikes"
+    },
+    "steveo_hazard_spikes": {
+      "textures": "textures/blocks/hazard_spikes"
+    },
+    "steveo_pitfall_trap": {
+      "textures": "textures/blocks/pitfall_trap"
+    },
+    "steveo_snare_trap": {
+      "textures": "textures/blocks/snare_trap"
+    },
+    "steveo_cctv_camera": {
+      "textures": "textures/blocks/cctv_camera"
+    },
+    "steveo_sentinel_camera": {
+      "textures": "textures/blocks/sentinel_camera"
+    },
+    "steveo_security_monitor": {
+      "textures": "textures/blocks/security_monitor"
+    },
+    "steveo_security_terminal": {
+      "textures": "textures/blocks/security_terminal"
+    }
+  }
+}

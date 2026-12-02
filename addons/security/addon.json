@@ -1,0 +1,5 @@
+{
+  "$schema": "../../tools/schemas/addon.schema.json",
+  "name": "Security",
+  "description": "Home defense laser turrets, ground spikes, floor traps, live security cameras, and control monitors."
+}

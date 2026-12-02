@@ -1,0 +1,59 @@
+tile.steveo:sentry_turret.name=Heavy Sentry Turret
+tile.steveo:cyber_turret.name=Cyber-Pod Auto-Turret
+tile.steveo:iron_spikes.name=Iron Bed of Nails
+tile.steveo:hazard_spikes.name=Hazard Spear Plate
+tile.steveo:pitfall_trap.name=Split-Leaf Pitfall Hatch
+tile.steveo:snare_trap.name=Bear-Jaw Snare Trap
+tile.steveo:cctv_camera.name=Classic Box CCTV
+tile.steveo:sentinel_camera.name=Pan-Tilt Sentinel Camera
+tile.steveo:security_monitor.name=Guard Desk Monitor
+tile.steveo:security_terminal.name=Wall Security Terminal
+item.steveo:security_tablet.name=Handheld Security Tablet
+
+security.status.armed=§aARMED§r
+security.status.disarmed=§6DISARMED§r
+security.target.hostile=Hostile Mobs Only
+security.target.all_mobs=All Non-Pet Mobs
+
+security.camera.badge_cctv=§7[CCTV]§r
+security.camera.badge_ir=§b[IR NIGHT]§r
+security.camera.badge_alert=§c[ALERT!]§r
+security.camera.desc_cctv=Weatherproof CCTV camera. Pan and tilt live from any Security Monitor, Terminal, or Tablet.
+security.camera.desc_sentinel=Robotic gimbal camera with built-in Infrared Night Vision on live feeds.
+security.camera.hud=§c[REC *]§r %1 (%2/%3) §7| Look: Pan | Jump: Next | Sneak: Exit§r
+security.camera.hud_ir=§b[IR *]§r %1 (%2/%3) §7| Look: Pan | Jump: Next | Sneak: Exit§r
+security.camera.motion_alert=§c[ALERT]§r Motion detected at §f%1§r!
+security.camera.not_in_dimension=That camera is not in your current dimension.
+security.camera.view_failed=Could not connect to that camera feed right now.
+security.camera.lost_signal=§cCamera signal lost.§r
+security.camera.interrupted=§cCamera feed closed - you took damage!§r
+security.camera.exited=Exited security camera feed.
+
+security.ui.title=Security Control Center
+security.ui.status_line=System Status:
+security.ui.target_line=Target Filter:
+security.ui.cameras_line=Cameras Online: §b%1§r (§c%2§r active alerts)\nAll players & tamed pets are always safe.
+security.ui.btn_arm=§aArm Security System§r
+security.ui.btn_disarm=§6Disarm Security System§r
+security.ui.btn_target_all=Target Mode: Switch to All Non-Pet Mobs
+security.ui.btn_target_hostile=Target Mode: Switch to Hostile Mobs Only
+security.ui.btn_manage_cameras=Rename / Manage Cameras
+security.ui.btn_view_feed=Watch Live Camera Feed
+security.ui.btn_rename_camera=Rename or Remove Camera
+security.ui.manage_title=Manage Security Cameras
+security.ui.manage_body=Select a camera to rename it or remove it from the feed list.
+security.ui.edit_camera_title=Camera Settings
+security.ui.edit_camera_name=Camera Name
+security.ui.edit_camera_placeholder=e.g. Front Door, Backyard, Vault
+security.ui.edit_camera_remove=Remove from camera registry
+
+security.msg.armed=Security grid §aARMED§r.
+security.msg.disarmed=Security grid §6DISARMED§r.
+security.msg.target_hostile=Target filter set to §bHostile Mobs Only§r (players, pets, villagers & farm animals safe).
+security.msg.target_all=Target filter set to §eAll Non-Pet Mobs§r (players & tamed pets remain safe).
+security.msg.camera_registered=Camera §b%1§r is now online. Use a Tablet, Desk Monitor, or Wall Terminal to view it.
+security.msg.camera_renamed=Camera renamed to §b%1§r.
+security.msg.camera_removed=Removed §7%1§r from the camera list.
+
+security.debug.gave_kit=Gave one of every Security add-on device.
+security.debug.status=Status: %1 | Targets: %2 | Cameras: %3

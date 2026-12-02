@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "steveo:sentinel_camera_recipe" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "I I",
+      "GOE",
+      "IRI"
+    ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "G": { "item": "minecraft:glass_pane" },
+      "O": { "item": "minecraft:observer" },
+      "E": { "item": "minecraft:golden_carrot" },
+      "R": { "item": "minecraft:redstone" }
+    },
+    "unlock": [{ "item": "minecraft:observer" }],
+    "result": { "item": "steveo:sentinel_camera", "count": 1 }
+  }
+}
