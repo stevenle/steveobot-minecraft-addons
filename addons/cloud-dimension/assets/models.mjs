@@ -6,11 +6,10 @@
 // regenerating it.
 //
 // The models were picked from the mockup page (cloud-dimension-models.html):
-//   Cloud Portal   A  Sky Gate            Floatato     Puffy potato-cloud block
-//   Cloud Block    A  Puffy               Charge       C  Spark Orb
-//   Gust Pad       A  Fan Vent            Nimbus King  C  Breeze Emperor
-//   Storm Altar    B  Cloud Throne Pillar Cloud Staff  C  Wind Orb Staff
-//   Storm Crystal  A  Charged Shard
+//   Cloud Portal   A  Sky Gate            Charge       C  Spark Orb
+//   Cloud Block    A  Puffy               Nimbus King  C  Breeze Emperor
+//   Gust Pad       A  Fan Vent            Cloud Staff  C  Wind Orb Staff
+//   Storm Altar    B  Cloud Throne Pillar Storm Crystal A  Charged Shard
 //
 // Cubes are written as [x, y, z, w, h, d, paint, glow] in Bedrock pixels
 // (16 to a block, y up, the front of a mob faces -z), the same shape the
@@ -90,15 +89,6 @@ const metal = (color, seed = 3) => (x, y) => {
   if (n > 0.96) return sh(hex(color), 1.25);
   return sh(hex(color), 0.86 + n * 0.2);
 };
-/** Potato skin: mottled, with dark eyes and a few pale scuffs. */
-const potato = (skin, spot, shine) => (x, y) => {
-  const n = hash(x, y, 7);
-  const blob = hash(x >> 2, y >> 2, 8);
-  if (blob > 0.9 && n < 0.5) return hex(spot);
-  if (n < 0.06) return hex(spot);
-  if (n > 0.93) return hex(shine);
-  return mix(hex(skin), hex(spot), n * 0.3);
-};
 /** Wood grain running along y. */
 const wood = (color) => (x, y) => sh(hex(color), 0.8 + hash(x, 0, 9) * 0.25 + (hash(x, y, 10) - 0.5) * 0.08);
 /** Storm stone: dark, speckled, with darker veins. */
@@ -119,10 +109,6 @@ const PAINTS = {
   storm: storm('#5A6688', '#2C3450'),
   stormD: storm('#2C3450', '#1A2034'),
   bolt: speckle('#FFE65A', 0.08, 12),
-  potato: potato('#C4965C', '#8C6438', '#DEBA82'),
-  potatoD: speckle('#8C6438', 0.1, 13),
-  golden: potato('#F4C430', '#B8860B', '#FFF0A0'),
-  goldenD: speckle('#B8860B', 0.1, 14),
   wood: wood('#785A3C'),
   cyan: speckle('#8FF3FF', 0.06, 15),
   white: speckle('#FFFFFF', 0.04, 16),
@@ -493,45 +479,6 @@ writeBlock(
     },
   });
 }
-
-// ---------- Floatato: Puffy Potato Cloud ----------
-// Same puffy cloud-block silhouette as Cloud Block, with a mottled potato
-// core, cloud puffs cradling the underside and sides, dark potato dimples,
-// and a small glowing golden halo hovering just above the top.
-writeBlock('floatato', [
-  {
-    name: 'core',
-    pivot: [0, 0, 0],
-    cubes: [
-      [-7, 1, -7, 14, 14, 14, 'potato'],
-      [-5, 15, -4, 10, 1, 8, 'potato'],
-      [-4, 15, -6, 6, 1, 2, 'potato'],
-      [-8, 5, -5, 1, 8, 9, 'potato'],
-      [7, 6, -5, 1, 7, 8, 'potato'],
-      [-5, 5, -8, 9, 8, 1, 'potato'],
-      [-5, 6, 7, 8, 7, 1, 'potato'],
-      [-7.4, 9, -2, 0.6, 2, 2, 'potatoD'],
-      [6.8, 11, 1, 0.6, 2, 2, 'potatoD'],
-      [1, 15.2, 2, 2, 1, 2, 'potatoD'],
-    ],
-  },
-  {
-    name: 'cloud_puffs',
-    pivot: [0, 0, 0],
-    cubes: [
-      [-6, 0, -6, 12, 1, 12, 'cloudS'],
-      [-8, 1, -5, 1, 4, 10, 'cloud'],
-      [7, 1, -6, 1, 5, 10, 'cloudS'],
-      [-5, 1, -8, 10, 4, 1, 'cloud'],
-      [-6, 1, 7, 10, 5, 1, 'cloudS'],
-    ],
-  },
-  {
-    name: 'halo',
-    pivot: [0, 17.5, 0],
-    cubes: ring(3.5, 17.5, 10, 0.9, 'gold', 0.8),
-  },
-]);
 
 // ---------- Gust Pad: Fan Vent ----------
 // A steel frame with a fan and wind streaks rushing up out of it.

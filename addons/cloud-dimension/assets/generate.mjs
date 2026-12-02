@@ -1,5 +1,6 @@
-// Generates the item icons and the pack icons for this add-on. Block, mob and
-// held-item textures come from assets/models.mjs with their models.
+// Generates the item icons, pack icons, and plain-cube block textures
+// (Floatato) for this add-on. Custom 3D block, mob and held-item textures come
+// from assets/models.mjs with their models.
 // Run from the repo root:
 //   node addons/cloud-dimension/assets/generate.mjs addons/cloud-dimension
 // It overwrites the generated files; the generated output is what gets
@@ -117,12 +118,44 @@ const crystalIcon = art(
   { b: [40, 70, 140], c: [143, 243, 255], d: [70, 130, 220], y: BOLT, g: [244, 196, 48] },
 );
 
+// Floatato: 16x16 creamy-white puffy potato-cloud block texture (matches 24w14potato).
+const floatatoBlock = art(
+  [
+    '1020444441200010',
+    '0144211214000000',
+    '0421020122101012',
+    '0410100121210101',
+    '4120001021233123',
+    '4200000011213333',
+    '4210101213124234',
+    '4321010132144444',
+    '1433212333441024',
+    '4442233444110214',
+    '2443443410000124',
+    '1244444101012134',
+    '1024001310101324',
+    '0214402002122330',
+    '0123410022223242',
+    '2132401024444101',
+  ],
+  {
+    0: [255, 255, 255],
+    1: [247, 245, 234],
+    2: [239, 235, 212],
+    3: [217, 214, 197],
+    4: [201, 198, 179],
+  },
+);
+
 const rp = path.join(out, 'resource_pack');
 const items = path.join(rp, 'textures', 'items');
+const blocks = path.join(rp, 'textures', 'blocks');
 fs.mkdirSync(items, { recursive: true });
+fs.mkdirSync(blocks, { recursive: true });
 fs.writeFileSync(path.join(items, 'cloud_staff.png'), png(16, staffIcon));
 fs.writeFileSync(path.join(items, 'storm_crystal.png'), png(16, crystalIcon));
+fs.writeFileSync(path.join(blocks, 'floatato.png'), png(16, floatatoBlock));
 const packIcon = png(128, icon);
 fs.writeFileSync(path.join(rp, 'pack_icon.png'), packIcon);
 fs.writeFileSync(path.join(out, 'behavior_pack', 'pack_icon.png'), packIcon);
-console.log('wrote item icons and pack icons to', out);
+console.log('wrote item icons, block textures, and pack icons to', out);

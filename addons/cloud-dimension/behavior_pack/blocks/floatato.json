@@ -9,23 +9,52 @@
     },
     "components": {
       "minecraft:display_name": "tile.steveo:floatato.name",
-      "minecraft:geometry": "geometry.steveo_floatato",
+      "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
           "texture": "steveo_floatato",
           "render_method": "opaque"
-        },
-        "glow": {
-          "texture": "steveo_floatato",
-          "render_method": "opaque",
-          "ambient_occlusion": false,
-          "face_dimming": false
         }
       },
-      "minecraft:map_color": "#D49B54",
+      "minecraft:map_color": "#EFEBD4",
+      "minecraft:flammable": false,
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.3
+      },
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 0.4
-      }
+        "seconds_to_destroy": 0.45,
+        "item_specific_speeds": [
+          {
+            "item": "minecraft:wooden_hoe",
+            "destroy_speed": 0.25
+          },
+          {
+            "item": "minecraft:stone_hoe",
+            "destroy_speed": 0.15
+          },
+          {
+            "item": "minecraft:iron_hoe",
+            "destroy_speed": 0.1
+          },
+          {
+            "item": "minecraft:diamond_hoe",
+            "destroy_speed": 0.1
+          },
+          {
+            "item": "minecraft:netherite_hoe",
+            "destroy_speed": 0.1
+          },
+          {
+            "item": "minecraft:golden_hoe",
+            "destroy_speed": 0.05
+          },
+          {
+            "item": { "tags": "q.any_tag('minecraft:is_hoe')" },
+            "destroy_speed": 0.15
+          }
+        ]
+      },
+      "tag:minecraft:is_hoe_item_destructible": {}
     }
   }
 }

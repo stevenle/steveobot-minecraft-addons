@@ -330,6 +330,44 @@ export function castlePlan(): Placement[] {
   return plan;
 }
 
+/** Natural potato-cloud formations of Floatatoes hovering over the void around Y=110. */
+const FLOATATO_CLOUDS: Vector3[] = [
+  { x: -20, y: 110, z: 36 },
+  { x: 22, y: 111, z: 62 },
+  { x: -21, y: 112, z: 86 },
+  { x: 24, y: 110, z: 112 },
+  { x: -34, y: 111, z: 148 },
+  { x: 34, y: 112, z: 156 },
+];
+
+/** One chunky potato cloud (~60 Floatato blocks), matching 24w14potato's clouds. */
+function floatatoCloud(center: Vector3, seed: number): Placement[] {
+  const rand = seeded(seed);
+  const rx = 2.4 + rand() * 0.5;
+  const ry = 1.7 + rand() * 0.4;
+  const rz = 2.4 + rand() * 0.5;
+  const ox = (rand() - 0.5) * 2.0;
+  const oz = (rand() - 0.5) * 2.0;
+  const plan: Placement[] = [];
+  for (let dx = -4; dx <= 4; dx++) {
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dz = -4; dz <= 4; dz++) {
+        const a = (dx / rx) ** 2 + (dy / ry) ** 2 + (dz / rz) ** 2;
+        const b = ((dx - ox) / (rx * 0.85)) ** 2 + (dy / (ry * 0.85)) ** 2 + ((dz - oz) / (rz * 0.85)) ** 2;
+        if (a <= 1 || b <= 1) plan.push(block({ x: center.x + dx, y: center.y + dy, z: center.z + dz }, FLOATATO));
+      }
+    }
+  }
+  return plan;
+}
+
+/** Natural Floatato clouds hovering over the void near the islands and castle. Added in 1.2.4. */
+export function floatatoCloudsPlan(): Placement[] {
+  const plan: Placement[] = [];
+  FLOATATO_CLOUDS.forEach((center, i) => plan.push(...floatatoCloud(center, 9400 + i)));
+  return plan;
+}
+
 export type Section = { key: string; plan: () => Placement[] };
 
 /** Built in order; a world keeps the keys of the tiles it has finished. */
@@ -338,4 +376,5 @@ export const SECTIONS: Section[] = [
   { key: 'start_pad', plan: startPadPlan },
   { key: 'chain', plan: chainPlan },
   { key: 'castle', plan: castlePlan },
+  { key: 'floatato_clouds', plan: floatatoCloudsPlan },
 ];

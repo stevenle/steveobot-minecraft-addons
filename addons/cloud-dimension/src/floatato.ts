@@ -1,13 +1,14 @@
-// Floatatoes: floating potato-cloud blocks found in the Sky Castle's glass case.
-// Unlike normal blocks, a Floatato can be placed in mid-air with no supporting
-// block: use it while looking into open sky to float one right in front of you.
+// Floatatoes: potato-cloud blocks matching Java 24w14potato's Floatato.
+// Unlike normal blocks, a Floatato can be placed 2 blocks away from the player
+// in mid-air without looking at another block.
 import { EquipmentSlot, GameMode, system, world, type Player, type Vector3 } from '@minecraft/server';
 
 import { FLOATATO } from './layout';
 
 /** Matches vanilla's 4-tick repeat rate when holding right-click. */
 const PLACE_COOLDOWN = 4;
-const DISTANCES = [3, 4, 2] as const;
+/** Primary mid-air placement distance is 2 blocks (with 3 as fallback if 2 overlaps the player). */
+const DISTANCES = [2, 3] as const;
 
 const placedAt = new Map<string, number>();
 const lastMidAirAt = new Map<string, number>();
@@ -48,7 +49,7 @@ function tryPlaceInAir(player: Player): void {
   // If the player is aiming at a block within reach, let vanilla placement handle it.
   const reach = mode === GameMode.Creative ? 6 : 5;
   try {
-    if (player.getBlockFromViewDirection({ maxDistance: reach })) return;
+    if (player.getBlockFromViewDirection({ maxDistance: reach, includePassableBlocks: true })) return;
   } catch {
     return;
   }
@@ -81,7 +82,7 @@ function tryPlaceInAir(player: Player): void {
       dimension.playSound(
         'dig.cloth',
         { x: target.x + 0.5, y: target.y + 0.5, z: target.z + 0.5 },
-        { pitch: 1.15, volume: 0.9 },
+        { pitch: 0.8, volume: 1.0 },
       );
     } catch {
       // Placement succeeded even without sound.

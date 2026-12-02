@@ -38,7 +38,7 @@ clouds.king.defeated.subtitle=The Nimbus King dropped the Cloud Staff
 clouds.staff.lore=§bFires a wind charge
 clouds.staff.lore_cooldown=§7Rests 1.5 seconds between shots
 
-clouds.debug.help=Usage: /scriptevent steveo:clouds <check|go|home|castle|arena|build|rebuild [start|start_pad|chain|castle]|boss|floatato|floatatoes|padpower [forward up]|portal|pad|crystal|staff>
+clouds.debug.help=Usage: /scriptevent steveo:clouds <check|go|home|castle|arena|build|rebuild [start|start_pad|chain|castle|floatato_clouds]|boss|floatato|floatatoes|padpower [forward up]|portal|pad|crystal|staff>
 clouds.debug.check=Load check: %s
 clouds.debug.rebuilt=Rebuilt: %s
 clouds.debug.case=Floatatoes in the glass case: %s
