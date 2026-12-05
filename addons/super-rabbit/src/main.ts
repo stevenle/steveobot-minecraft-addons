@@ -10,6 +10,8 @@ import {
   BILLIP,
   CAPTAIN_ROBO,
   CREW_BOSSES,
+  FROG_KNIGHT,
+  JODI,
   KING_VIKING,
   log,
   MEGA_ROBO,
@@ -37,6 +39,8 @@ const FACTORY_FLOOR = 4;
 
 const SPAWN_COMMANDS: Record<string, string> = {
   singing_dog: SINGING_DOG,
+  frog_knight: FROG_KNIGHT,
+  jodi: JODI,
   viking_bot: VIKING_BOT,
   robo_crab: ROBO_CRAB,
   robo_lizard: ROBO_LIZARD,

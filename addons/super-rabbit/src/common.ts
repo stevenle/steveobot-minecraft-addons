@@ -8,6 +8,8 @@ export const log = createLogger('super-rabbit');
 export const PREFIX: RawMessage = { text: `${Format.yellow}[Super Rabbit]${Format.reset} ` };
 
 export const SINGING_DOG = 'steveo:singing_dog';
+export const FROG_KNIGHT = 'steveo:frog_knight';
+export const JODI = 'steveo:jodi';
 export const VIKING_BOT = 'steveo:viking_bot';
 export const ROBO_CRAB = 'steveo:robo_crab';
 export const ROBO_LIZARD = 'steveo:robo_lizard';
