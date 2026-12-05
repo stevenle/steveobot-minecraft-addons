@@ -8,7 +8,10 @@ import { boltCount } from './bolts';
 import {
   add,
   BILLIP,
+  CAPTAIN_ROBO,
   CREW_BOSSES,
+  FROG_KNIGHT,
+  JODI,
   KING_VIKING,
   log,
   MEGA_ROBO,
@@ -36,11 +39,14 @@ const FACTORY_FLOOR = 4;
 
 const SPAWN_COMMANDS: Record<string, string> = {
   singing_dog: SINGING_DOG,
+  frog_knight: FROG_KNIGHT,
+  jodi: JODI,
   viking_bot: VIKING_BOT,
   robo_crab: ROBO_CRAB,
   robo_lizard: ROBO_LIZARD,
   rocket_robo: ROCKET_ROBO,
   mega_robot: MEGA_ROBOT,
+  captain_robo: CAPTAIN_ROBO,
   king_viking: KING_VIKING,
   billip: BILLIP,
   robo_rabbit_boy: ROBO_RABBIT_BOY,
@@ -88,7 +94,13 @@ system.afterEvents.scriptEventReceive.subscribe(
     if (cmd === 'status') {
       const count = (type: string) =>
         player.dimension.getEntities({ type, location: player.location, maxDistance: 64 }).length;
-      const robots = count(VIKING_BOT) + count(ROBO_CRAB) + count(ROBO_LIZARD) + count(ROCKET_ROBO) + count(MEGA_ROBOT);
+      const robots =
+        count(VIKING_BOT) +
+        count(ROBO_CRAB) +
+        count(ROBO_LIZARD) +
+        count(ROCKET_ROBO) +
+        count(MEGA_ROBOT) +
+        count(CAPTAIN_ROBO);
       const bosses = CREW_BOSSES.reduce((n, id) => n + count(id), 0);
       say(
         player,
