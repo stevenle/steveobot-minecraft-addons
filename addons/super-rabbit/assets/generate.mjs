@@ -1094,10 +1094,24 @@ buildEntity({
   const robossGreen = hex('#3A904C');
   const limbSilver = hex('#C4CAD4');
   const gemPink = hex('#F0446C');
+  const gemDark = hex('#B81E46');
+  const gemGlint = hex('#FFB0C4');
 
   const limbPaint = framed(limbSilver, P.black, 0.01);
   const yellowPaint = framed(P.yellow, P.black, 0.01);
   const antennaRodPaint = softBevel(P.charcoal, P.black, 0);
+  const rubyPaint = {
+    all: framed(gemPink, P.black, 0.01),
+    north: (c, x, y, w, h) => {
+      framed(gemPink, P.black, 0.01)(c, x, y, w, h);
+      if (w >= 4 && h >= 4) {
+        fill(c, x + 1, y + h - 2, w - 2, 1, gemDark, 0);
+        fill(c, x + w - 2, y + 1, 1, h - 2, gemDark, 0);
+        c.set(x + 1, y + 1, gemGlint);
+        if (w >= 6) c.set(x + 2, y + 1, gemGlint);
+      }
+    },
+  };
 
   const paintRowsScaled = (c, rows, legend, ox = 0, oy = 0, s = 2) => {
     rows.forEach((row, y) => {
@@ -1215,6 +1229,8 @@ buildEntity({
           west: (c, x, y, w, h) => { framed(robossRed, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 6, false); },
         },
       },
+      // Protruding 3D ruby gem in waist buckle
+      { bone: 'body', origin: [-0.75, 11.75, -3.25], size: [1.5, 1, 0.75], paint: rubyPaint },
       // Yellow speed fin / jetpack booster on back
       { bone: 'body', origin: [-1.5, 9.5, 2.5], size: [3, 6.5, 2], paint: yellowPaint },
       { bone: 'body', origin: [-1.25, 9.5, 4.5], size: [2.5, 4.5, 2], paint: yellowPaint },
@@ -1306,6 +1322,8 @@ buildEntity({
           west: (c, x, y, w, h) => { framed(robossPurple, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 10, 6, false); },
         },
       },
+      // Protruding 3D ruby gem in forehead headband buckle
+      { bone: 'head', origin: [-0.75, 31.25, -4.25], size: [1.5, 1, 0.75], paint: rubyPaint },
       // Top antenna + yellow square bulb
       { bone: 'head', origin: [-0.5, 35, -0.5], size: [1, 3.5, 1], paint: antennaRodPaint },
       { bone: 'head', origin: [-1.25, 38.5, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
@@ -1347,6 +1365,8 @@ buildEntity({
           west: (c, x, y, w, h) => { framed(robossGreen, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 8, false); },
         },
       },
+      // Protruding 3D ruby gem in waist buckle
+      { bone: 'body', origin: [-1.25, 12.75, -4.75], size: [2.5, 1.5, 0.75], paint: rubyPaint },
       // Short thin silver neck
       { bone: 'body', origin: [-1, 18.5, -1], size: [2, 2, 2], paint: limbPaint },
       // Left arm (viewer's right): seamless bent silver arm + yellow square fist
