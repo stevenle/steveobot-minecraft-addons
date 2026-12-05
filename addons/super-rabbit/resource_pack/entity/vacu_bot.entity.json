@@ -26,8 +26,8 @@
         "controller.render.steveo_vacu_bot"
       ],
       "spawn_egg": {
-        "base_color": "#1B9E85",
-        "overlay_color": "#D82828"
+        "base_color": "#3A904C",
+        "overlay_color": "#F6DC24"
       }
     }
   }

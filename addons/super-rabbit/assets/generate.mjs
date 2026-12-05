@@ -1086,193 +1086,311 @@ buildEntity({
 }
 
 // =========================================================================
-// 12. ZOOM BOT (Speedster Robo Boss — electric blue & yellow with thrusters)
+// 12–14. THE ROBOSSES (Book-accurate Zoom Bot, Smart Bot, Vacu Bot)
 // =========================================================================
-buildEntity({
-  id: 'zoom_bot',
-  bounds: [3, 3.2],
-  egg: ['#2A6CE0', '#F6DC24'],
-  animKind: 'biped',
-  bones: [
-    { name: 'root', pivot: [0, 0, 0] },
-    { name: 'leg_l', parent: 'root', pivot: [-3, 9, 0] },
-    { name: 'leg_r', parent: 'root', pivot: [3, 9, 0] },
-    { name: 'body', parent: 'root', pivot: [0, 9, 0] },
-    { name: 'arm_l', parent: 'body', pivot: [-6.5, 19, 0] },
-    { name: 'arm_r', parent: 'body', pivot: [6.5, 19, 0] },
-    { name: 'head', parent: 'body', pivot: [0, 21, 0] },
-  ],
-  cubes: [
-    // Turbo speed boots & legs
-    { bone: 'leg_l', origin: [-4.5, 3, -2], size: [3, 6, 4], paint: framed(P.blue, P.charcoal) },
-    { bone: 'leg_l', origin: [-5, 0, -4], size: [4, 3, 6], paint: framed(P.red, P.yellow) },
-    { bone: 'leg_r', origin: [1.5, 3, -2], size: [3, 6, 4], paint: framed(P.blue, P.charcoal) },
-    { bone: 'leg_r', origin: [1, 0, -4], size: [4, 3, 6], paint: framed(P.red, P.yellow) },
-    // Sleek torso with yellow lightning bolt emblem
-    {
-      bone: 'body', origin: [-5, 9, -3.5], size: [10, 12, 7],
-      paint: {
-        all: framed(P.blue, P.charcoal),
-        north: (c, x, y, w, h) => {
-          framed(P.blue, P.charcoal)(c, x, y, w, h);
-          paintRows(c, [
-            '....YY....',
-            '...YY.....',
-            '..YYYYY...',
-            '....YY....',
-            '...YY.....',
-            '..YY......',
-          ], { Y: P.yellow }, x, y + 3);
-        },
-      },
-    },
-    // Twin turbo jetpack boosters on back
-    { bone: 'body', origin: [-4.5, 11, 3.5], size: [3, 9, 4], paint: { all: P.steelLight, down: P.cyan } },
-    { bone: 'body', origin: [1.5, 11, 3.5], size: [3, 9, 4], paint: { all: P.steelLight, down: P.cyan } },
-    // Arms
-    { bone: 'arm_l', origin: [-8.5, 11, -2], size: [3.5, 10, 4], paint: framed(P.steelLight, P.blue) },
-    { bone: 'arm_r', origin: [5, 11, -2], size: [3.5, 10, 4], paint: framed(P.steelLight, P.blue) },
-    // Aerodynamic speed visor head + yellow lightning ear fins
-    {
-      bone: 'head', origin: [-4.5, 21, -4.5], size: [9, 8, 9],
-      paint: {
-        all: framed(P.blue, P.charcoal),
-        north: (c, x, y, w, h) => {
-          framed(P.blue, P.charcoal)(c, x, y, w, h);
-          fill(c, x + 1, y + 2, 7, 3, P.black, 0);
-          fill(c, x + 2, y + 3, 5, 1, P.yellow, 0);
-        },
-      },
-    },
-    { bone: 'head', origin: [-6.5, 24, -1], size: [2, 4, 5], paint: P.yellow },
-    { bone: 'head', origin: [4.5, 24, -1], size: [2, 4, 5], paint: P.yellow },
-  ],
-});
+{
+  const robossRed = hex('#DF3A2A');
+  const robossPurple = hex('#8B3A7E');
+  const robossGreen = hex('#3A904C');
+  const limbSilver = hex('#C4CAD4');
+  const gemPink = hex('#F0446C');
 
-// =========================================================================
-// 13. SMART BOT (Genius Robo Boss — giant glowing brain-dome & glasses)
-// =========================================================================
-buildEntity({
-  id: 'smart_bot',
-  bounds: [3, 3.6],
-  egg: ['#7B28B8', '#28D8E8'],
-  animKind: 'biped',
-  bones: [
-    { name: 'root', pivot: [0, 0, 0] },
-    { name: 'leg_l', parent: 'root', pivot: [-3, 10, 0] },
-    { name: 'leg_r', parent: 'root', pivot: [3, 10, 0] },
-    { name: 'body', parent: 'root', pivot: [0, 10, 0] },
-    { name: 'arm_l', parent: 'body', pivot: [-7, 20, 0] },
-    { name: 'arm_r', parent: 'body', pivot: [7, 20, 0] },
-    { name: 'head', parent: 'body', pivot: [0, 22, 0] },
-  ],
-  cubes: [
-    { bone: 'leg_l', origin: [-4.5, 0, -2], size: [3, 10, 4], paint: framed(P.steelDark, P.black) },
-    { bone: 'leg_r', origin: [1.5, 0, -2], size: [3, 10, 4], paint: framed(P.steelDark, P.black) },
-    // Purple & silver torso with glowing circuit screen
-    {
-      bone: 'body', origin: [-5.5, 10, -4], size: [11, 12, 8],
-      paint: {
-        all: framed(P.purple, P.purpleDark),
-        north: (c, x, y, w, h) => {
-          framed(P.purple, P.purpleDark)(c, x, y, w, h);
-          fill(c, x + 2, y + 3, 7, 6, P.charcoal, 0);
-          fill(c, x + 3, y + 4, 2, 2, P.cyan, 0);
-          fill(c, x + 6, y + 5, 2, 3, P.green, 0);
-          fill(c, x + 3, y + 7, 2, 1, P.yellow, 0);
-        },
-      },
-    },
-    { bone: 'arm_l', origin: [-9, 11, -2], size: [3.5, 11, 4], paint: framed(P.steelLight, P.purpleDark) },
-    { bone: 'arm_r', origin: [5.5, 11, -2], size: [3.5, 11, 4], paint: framed(P.steelLight, P.purpleDark) },
-    // Robot face with rectangular glasses visor
-    {
-      bone: 'head', origin: [-5, 22, -5], size: [10, 7, 10],
-      paint: {
-        all: framed(P.steelLight, P.steelDark),
-        north: (c, x, y, w, h) => {
-          framed(P.steelLight, P.steelDark)(c, x, y, w, h);
-          paintRows(c, [
-            '.KKKKKKKK.',
-            '.KCCKKCCK.',
-            '.KCCKKCCK.',
-            '.KKKKKKKK.',
-          ], { K: P.black, C: P.cyan }, x, y + 2);
-        },
-      },
-    },
-    // Giant glowing brain-dome on top of Smart Bot's head!
-    {
-      bone: 'head', origin: [-6, 29, -6], size: [12, 7, 12],
-      paint: (c, x, y, w, h) => {
-        framed(P.cyan, P.steelLight, 0.04)(c, x, y, w, h);
-        // Pink glowing brain coils inside the dome
-        fill(c, x + 2, y + 2, w - 4, h - 4, P.pink, 0.08);
-        fill(c, x + 3, y + 3, 2, 2, P.magenta, 0);
-        fill(c, x + w - 5, y + 2, 2, 2, P.magenta, 0);
-      },
-    },
-    { bone: 'head', origin: [-0.5, 36, -0.5], size: [1, 3, 1], paint: P.steelLight },
-    { bone: 'head', origin: [-2, 39, -2], size: [4, 1, 4], paint: P.gold },
-  ],
-});
+  const limbPaint = framed(limbSilver, P.black, 0.01);
+  const yellowPaint = framed(P.yellow, P.black, 0.01);
+  const antennaRodPaint = softBevel(P.charcoal, P.black, 0);
 
-// =========================================================================
-// 14. VACU BOT (Heavy Vacuum-Cleaner Robo Boss — big suction nozzle!)
-// =========================================================================
-buildEntity({
-  id: 'vacu_bot',
-  bounds: [3.5, 3.5],
-  egg: ['#1B9E85', '#D82828'],
-  animKind: 'biped',
-  bones: [
-    { name: 'root', pivot: [0, 0, 0] },
-    { name: 'leg_l', parent: 'root', pivot: [-4, 8, 0] },
-    { name: 'leg_r', parent: 'root', pivot: [4, 8, 0] },
-    { name: 'body', parent: 'root', pivot: [0, 8, 0] },
-    { name: 'arm_l', parent: 'body', pivot: [-8.5, 18, 0] },
-    { name: 'arm_r', parent: 'body', pivot: [8.5, 18, 0] },
-    { name: 'head', parent: 'body', pivot: [0, 22, 0] },
-  ],
-  cubes: [
-    // Heavy industrial treads/feet
-    { bone: 'leg_l', origin: [-6.5, 0, -4], size: [5, 8, 8], paint: framed(P.charcoal, P.steelDark) },
-    { bone: 'leg_r', origin: [1.5, 0, -4], size: [5, 8, 8], paint: framed(P.charcoal, P.steelDark) },
-    // Chunky teal & red vacuum canister torso
-    {
-      bone: 'body', origin: [-7.5, 8, -6], size: [15, 14, 12],
-      paint: {
-        all: framed(hex('#1B9E85'), P.charcoal),
-        north: (c, x, y, w, h) => {
-          framed(hex('#1B9E85'), P.charcoal)(c, x, y, w, h);
-          fill(c, x + 2, y + 2, 11, 2, P.red, 0);
-          fill(c, x + 4, y + 6, 7, 5, P.charcoal, 0);
-          fill(c, x + 5, y + 7, 5, 3, P.steelDark, 0);
+  const paintRowsScaled = (c, rows, legend, ox = 0, oy = 0, s = 2) => {
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const col = legend[row[x]];
+        if (col) fill(c, ox + x * s, oy + y * s, s, s, col, 0);
+      }
+    });
+  };
+
+  // Thin 1px black-trimmed yellow belt with centered yellow buckle + glowing pink-red gem (uvScale: 4)
+  const paintBelt = (c, x, y, w, h, beltY, beltH, withBuckle = false, buckleW = 14, buckleH = 12) => {
+    fill(c, x + 1, y + beltY - 1, w - 2, beltH + 2, P.black, 0);
+    fill(c, x + 1, y + beltY, w - 2, beltH, P.yellow, 0.01);
+    if (withBuckle) {
+      const bx = x + Math.floor((w - buckleW) / 2);
+      const by = y + beltY + Math.floor((beltH - buckleH) / 2);
+      fill(c, bx, by, buckleW, buckleH, P.black, 0);
+      fill(c, bx + 1, by + 1, buckleW - 2, buckleH - 2, P.yellow, 0);
+      fill(c, bx + 3, by + 3, buckleW - 6, buckleH - 6, P.black, 0);
+      fill(c, bx + 4, by + 4, buckleW - 8, buckleH - 8, gemPink, 0);
+    }
+  };
+
+  // Framed face with optional open seam (omits 1px border along a segment of one edge)
+  const framedSeamless = (base, border, openEdge = null, segY0 = 1, segY1 = -1, grain = 0.01) => (c, x, y, w, h) => {
+    framed(base, border, grain)(c, x, y, w, h);
+    if (!openEdge) return;
+    const y0 = Math.max(1, segY0);
+    const y1 = segY1 < 0 ? h - 1 : Math.min(h - 1, segY1);
+    if (y1 <= y0) return;
+    if (openEdge === 'left') fill(c, x, y + y0, 1, y1 - y0, base, grain);
+    else if (openEdge === 'right') fill(c, x + w - 1, y + y0, 1, y1 - y0, base, grain);
+  };
+
+  // Seamless L-shaped bent robot arm (zero overlap, no interior black outline at elbow joint)
+  const makeBentArm = ({ bone, side, dir, shoulderX, elbowY, upperLen, foreLen, thickness = 1.5, uvScale = 4 }) => {
+    const t = thickness;
+    const tp = Math.round(t * uvScale);
+    const isLeft = side === 'left';
+    const upperW = upperLen - t;
+    const upperX = isLeft ? shoulderX - upperW : shoulderX;
+    const foreX = isLeft ? shoulderX - upperLen : shoulderX + upperW;
+    const foreY = dir === 'down' ? elbowY + t - foreLen : elbowY;
+
+    const upperOpenNS = isLeft ? 'right' : 'left';
+    const upperOpenS = isLeft ? 'left' : 'right';
+    const foreOpenNS = isLeft ? 'left' : 'right';
+    const foreOpenS = isLeft ? 'right' : 'left';
+
+    const foreH = Math.round(foreLen * uvScale);
+    const segY0 = dir === 'down' ? 1 : foreH - tp + 1;
+    const segY1 = dir === 'down' ? tp - 1 : foreH - 1;
+
+    return [
+      {
+        bone,
+        origin: [upperX, elbowY, -t / 2],
+        size: [upperW, t, t],
+        paint: {
+          all: limbPaint,
+          north: framedSeamless(limbSilver, P.black, upperOpenNS),
+          south: framedSeamless(limbSilver, P.black, upperOpenS),
+          up: framedSeamless(limbSilver, P.black, upperOpenNS),
+          down: framedSeamless(limbSilver, P.black, upperOpenNS),
         },
       },
-    },
-    // Big protruding vacuum suction nozzle out the front!
-    { bone: 'body', origin: [-3, 12, -11], size: [6, 5, 5], paint: framed(P.steelDark, P.black) },
-    { bone: 'body', origin: [-4.5, 11, -13], size: [9, 7, 2], paint: { all: P.red, north: P.black } },
-    // Heavy clamp arms
-    { bone: 'arm_l', origin: [-11.5, 10, -3], size: [4, 11, 6], paint: framed(P.steel, P.charcoal) },
-    { bone: 'arm_r', origin: [7.5, 10, -3], size: [4, 11, 6], paint: framed(P.steel, P.charcoal) },
-    // Armored vacuum head + red warning beacon on top
-    {
-      bone: 'head', origin: [-5.5, 22, -5], size: [11, 8, 10],
-      paint: {
-        all: framed(P.steelLight, P.steelDark),
-        north: (c, x, y, w, h) => {
-          framed(P.steelLight, P.steelDark)(c, x, y, w, h);
-          fill(c, x + 1, y + 2, 9, 3, P.black, 0);
-          fill(c, x + 2, y + 3, 2, 1, P.yellow, 0);
-          fill(c, x + 7, y + 3, 2, 1, P.yellow, 0);
+      {
+        bone,
+        origin: [foreX, foreY, -t / 2],
+        size: [t, foreLen, t],
+        paint: {
+          all: limbPaint,
+          north: framedSeamless(limbSilver, P.black, foreOpenNS, segY0, segY1),
+          south: framedSeamless(limbSilver, P.black, foreOpenS, segY0, segY1),
+          up: dir === 'down' ? framedSeamless(limbSilver, P.black, foreOpenNS) : limbPaint,
+          down: dir === 'up' ? framedSeamless(limbSilver, P.black, foreOpenNS) : limbPaint,
         },
       },
-    },
-    { bone: 'head', origin: [-2, 30, -2], size: [4, 3, 4], paint: framed(P.red, P.yellow) },
-  ],
-});
+    ];
+  };
+
+  // -------------------------------------------------------------------------
+  // 12. ZOOM BOT (Red Speedster Roboss)
+  // -------------------------------------------------------------------------
+  buildEntity({
+    id: 'zoom_bot',
+    bounds: [3, 3.2],
+    egg: ['#DF3A2A', '#F6DC24'],
+    animKind: 'biped',
+    uvScale: 4,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-2.25, 9, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [2.25, 9, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 9, 0] },
+      { name: 'arm_l', parent: 'body', pivot: [-3.5, 15.5, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [3.5, 15.5, 0] },
+      { name: 'head', parent: 'body', pivot: [0, 17, 0] },
+    ],
+    cubes: [
+      // Silver stick legs + sleek yellow speed shoes
+      { bone: 'leg_l', origin: [-3, 1.5, -0.75], size: [1.5, 7.5, 1.5], paint: limbPaint },
+      { bone: 'leg_l', origin: [-3.5, 0, -3], size: [2.5, 1.5, 4.5], paint: yellowPaint },
+      { bone: 'leg_r', origin: [1.5, 1.5, -0.75], size: [1.5, 7.5, 1.5], paint: limbPaint },
+      { bone: 'leg_r', origin: [1, 0, -3], size: [2.5, 1.5, 4.5], paint: yellowPaint },
+      // Red rectangular torso with yellow belt & glowing pink-red gem buckle
+      {
+        bone: 'body', origin: [-3.5, 9, -2.5], size: [7, 8, 5],
+        paint: {
+          all: framed(robossRed, P.black, 0.015),
+          north: (c, x, y, w, h) => { framed(robossRed, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 6, true, 14, 12); },
+          south: (c, x, y, w, h) => { framed(robossRed, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 6, false); },
+          east: (c, x, y, w, h) => { framed(robossRed, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 6, false); },
+          west: (c, x, y, w, h) => { framed(robossRed, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 6, false); },
+        },
+      },
+      // Yellow speed fin / jetpack booster on back
+      { bone: 'body', origin: [-1.5, 9.5, 2.5], size: [3, 6.5, 2], paint: yellowPaint },
+      { bone: 'body', origin: [-1.25, 9.5, 4.5], size: [2.5, 4.5, 2], paint: yellowPaint },
+      // Seamless bent silver arms + yellow square fists
+      ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'down', shoulderX: -3.5, elbowY: 14.5, upperLen: 3.5, foreLen: 5.5 }),
+      { bone: 'arm_l', origin: [-7.5, 8, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+      ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'up', shoulderX: 3.5, elbowY: 14.5, upperLen: 3.5, foreLen: 6 }),
+      { bone: 'arm_r', origin: [5, 20.5, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+      // Wide square red head with angry brows, vertical eyes, and toothy grin
+      {
+        bone: 'head', origin: [-5, 17, -4], size: [10, 8.5, 8],
+        paint: {
+          all: framed(robossRed, P.black, 0.015),
+          north: (c, x, y, w, h) => {
+            framed(robossRed, P.black, 0.015)(c, x, y, w, h);
+            paintRowsScaled(c, [
+              '...KK..........KK...',
+              '....KK........KK....',
+              '.....KK......KK.....',
+              '.....KK......KK.....',
+              '.....KK......KK.....',
+              '....................',
+              '....KKKKKKKKKKKK....',
+              '....KWWKWWWWKWWK....',
+              '.....KWKWWWWKWK.....',
+              '......KKKKKKKK......',
+            ], { K: P.black, W: P.white }, x, y + 6, 2);
+          },
+        },
+      },
+      // Top antenna + yellow square bulb
+      { bone: 'head', origin: [-0.5, 25.5, -0.5], size: [1, 3.5, 1], paint: antennaRodPaint },
+      { bone: 'head', origin: [-1.25, 29, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+    ],
+  });
+
+  // -------------------------------------------------------------------------
+  // 13. SMART BOT (Tall Slender Purple Roboss)
+  // -------------------------------------------------------------------------
+  buildEntity({
+    id: 'smart_bot',
+    bounds: [3, 3.8],
+    egg: ['#8B3A7E', '#F6DC24'],
+    animKind: 'biped',
+    uvScale: 4,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-1.75, 13, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [1.75, 13, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 13, 0] },
+      { name: 'arm_l', parent: 'body', pivot: [-2.25, 17.5, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [2.25, 17.5, 0] },
+      { name: 'head', parent: 'body', pivot: [0, 19, 0] },
+    ],
+    cubes: [
+      // Extra-long slender silver stick legs + flat yellow shoes
+      { bone: 'leg_l', origin: [-2.25, 1.5, -0.75], size: [1.5, 11.5, 1.5], paint: limbPaint },
+      { bone: 'leg_l', origin: [-2.75, 0, -2.25], size: [2.5, 1.5, 3.5], paint: yellowPaint },
+      { bone: 'leg_r', origin: [0.75, 1.5, -0.75], size: [1.5, 11.5, 1.5], paint: limbPaint },
+      { bone: 'leg_r', origin: [0.25, 0, -2.25], size: [2.5, 1.5, 3.5], paint: yellowPaint },
+      // Tiny narrow purple torso
+      { bone: 'body', origin: [-2.25, 13, -2], size: [4.5, 6, 4], paint: framed(robossPurple, P.black, 0.015) },
+      // Seamless bent silver arms + yellow square fists
+      ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'down', shoulderX: -2.25, elbowY: 16.5, upperLen: 3.75, foreLen: 5.5 }),
+      { bone: 'arm_l', origin: [-6.5, 10, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+      ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'down', shoulderX: 2.25, elbowY: 16.5, upperLen: 3.75, foreLen: 5.5 }),
+      { bone: 'arm_r', origin: [4, 10, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+      // Tall vertical purple pillar head with yellow headband + pink-red gem buckle + smug grin
+      {
+        bone: 'head', origin: [-4, 19, -3.5], size: [8, 16, 7],
+        paint: {
+          all: framed(robossPurple, P.black, 0.015),
+          north: (c, x, y, w, h) => {
+            framed(robossPurple, P.black, 0.015)(c, x, y, w, h);
+            paintBelt(c, x, y, w, h, 10, 6, true, 14, 12);
+            paintRowsScaled(c, [
+              '.....K....K.....',
+              '.....K....K.....',
+              '.....K....K.....',
+              '................',
+              '....KKKKKKKK....',
+              '....KWWKKWWK....',
+              '.....KWKKWK.....',
+              '......KKKK......',
+            ], { K: P.black, W: P.white }, x, y + 36, 2);
+          },
+          south: (c, x, y, w, h) => { framed(robossPurple, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 10, 6, false); },
+          east: (c, x, y, w, h) => { framed(robossPurple, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 10, 6, false); },
+          west: (c, x, y, w, h) => { framed(robossPurple, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 10, 6, false); },
+        },
+      },
+      // Top antenna + yellow square bulb
+      { bone: 'head', origin: [-0.5, 35, -0.5], size: [1, 3.5, 1], paint: antennaRodPaint },
+      { bone: 'head', origin: [-1.25, 38.5, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+    ],
+  });
+
+  // -------------------------------------------------------------------------
+  // 14. VACU BOT (Wide Green Roboss with Giant Yellow Vacuum Nozzle Arm)
+  // -------------------------------------------------------------------------
+  buildEntity({
+    id: 'vacu_bot',
+    bounds: [3.5, 3.5],
+    egg: ['#3A904C', '#F6DC24'],
+    animKind: 'biped',
+    uvScale: 4,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-3.75, 8.5, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [3.75, 8.5, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 8.5, 0] },
+      { name: 'arm_l', parent: 'body', pivot: [-6.5, 16, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [6.5, 16, 0] },
+      { name: 'head', parent: 'body', pivot: [0, 20.5, 0] },
+    ],
+    cubes: [
+      // Wide-stance silver stick legs + flat yellow shoes
+      { bone: 'leg_l', origin: [-4.5, 1.5, -0.75], size: [1.5, 7, 1.5], paint: limbPaint },
+      { bone: 'leg_l', origin: [-5.25, 0, -2.5], size: [3, 1.5, 4], paint: yellowPaint },
+      { bone: 'leg_r', origin: [3, 1.5, -0.75], size: [1.5, 7, 1.5], paint: limbPaint },
+      { bone: 'leg_r', origin: [2.25, 0, -2.5], size: [3, 1.5, 4], paint: yellowPaint },
+      // Wide chunky green torso with thick yellow belt & big pink-red gem buckle
+      {
+        bone: 'body', origin: [-6.5, 8.5, -4], size: [13, 10, 8],
+        paint: {
+          all: framed(robossGreen, P.black, 0.015),
+          north: (c, x, y, w, h) => { framed(robossGreen, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 8, true, 18, 14); },
+          south: (c, x, y, w, h) => { framed(robossGreen, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 8, false); },
+          east: (c, x, y, w, h) => { framed(robossGreen, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 8, false); },
+          west: (c, x, y, w, h) => { framed(robossGreen, P.black, 0.015)(c, x, y, w, h); paintBelt(c, x, y, w, h, 16, 8, false); },
+        },
+      },
+      // Short thin silver neck
+      { bone: 'body', origin: [-1, 18.5, -1], size: [2, 2, 2], paint: limbPaint },
+      // Left arm (viewer's right): seamless bent silver arm + yellow square fist
+      ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'up', shoulderX: -6.5, elbowY: 15, upperLen: 3.5, foreLen: 4.5 }),
+      { bone: 'arm_l', origin: [-10.5, 19.5, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+      // Right arm (viewer's left): giant raised yellow T-shaped vacuum nozzle arm
+      ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'up', shoulderX: 6.5, elbowY: 15, upperLen: 3.25, foreLen: 9.5, thickness: 1.75 }),
+      { bone: 'arm_r', origin: [7.25, 24.5, -1.5], size: [3.25, 4, 3.25], paint: yellowPaint },
+      {
+        bone: 'arm_r', origin: [5.5, 28.5, -2], size: [6.75, 3, 4],
+        paint: {
+          all: yellowPaint,
+          north: (c, x, y, w, h) => { yellowPaint(c, x, y, w, h); fill(c, x + 4, y + 4, w - 8, 4, P.black, 0); },
+          up: (c, x, y, w, h) => { yellowPaint(c, x, y, w, h); fill(c, x + 4, y + 4, w - 8, h - 8, P.charcoal, 0); },
+        },
+      },
+      // Green rectangular head with angry brows, vertical eyes, and toothy grin
+      {
+        bone: 'head', origin: [-4.5, 20.5, -3.5], size: [9, 7.5, 7],
+        paint: {
+          all: framed(robossGreen, P.black, 0.015),
+          north: (c, x, y, w, h) => {
+            framed(robossGreen, P.black, 0.015)(c, x, y, w, h);
+            paintRowsScaled(c, [
+              '..KK..........KK..',
+              '...KK........KK...',
+              '....KK......KK....',
+              '....KK......KK....',
+              '....KK......KK....',
+              '..................',
+              '...KKKKKKKKKKKK...',
+              '...KWWKWWWWKWWK...',
+              '....KWKWWWWKWK....',
+              '.....KKKKKKKK.....',
+            ], { K: P.black, W: P.white }, x, y + 4, 2);
+          },
+        },
+      },
+      // Top antenna + yellow square bulb
+      { bone: 'head', origin: [-0.5, 28, -0.5], size: [1, 3.5, 1], paint: antennaRodPaint },
+      { bone: 'head', origin: [-1.25, 31.5, -1.25], size: [2.5, 2.5, 2.5], paint: yellowPaint },
+    ],
+  });
+}
 
 // =========================================================================
 // 15. BOOM BOLT (Energy projectile)

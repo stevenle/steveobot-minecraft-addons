@@ -26,8 +26,8 @@
         "controller.render.steveo_smart_bot"
       ],
       "spawn_egg": {
-        "base_color": "#7B28B8",
-        "overlay_color": "#28D8E8"
+        "base_color": "#8B3A7E",
+        "overlay_color": "#F6DC24"
       }
     }
   }
