@@ -1413,7 +1413,157 @@ buildEntity({
 }
 
 // =========================================================================
-// 15. BOOM BOLT (Energy projectile)
+// 15. CAPTAIN ROBO (Book-accurate Purple Viking-Horned Regular Robot Mob)
+// =========================================================================
+{
+  const captainPurple = hex('#A64E94');
+  const captainHighlight = hex('#F5EAF3');
+  const purpleFramed = framed(captainPurple, P.black, 0.015);
+  const whiteFramed = framed(P.white, P.black, 0.01);
+
+  const framedTopLit = (base, border, highlight, grain = 0.015) => (c, x, y, w, h) => {
+    framed(base, border, grain)(c, x, y, w, h);
+    if (w > 2 && h > 3) fill(c, x + 1, y + 1, w - 2, 2, highlight, 0);
+  };
+  const purpleTopLit = framedTopLit(captainPurple, P.black, captainHighlight, 0.015);
+
+  const paintRowsScaled = (c, rows, legend, ox = 0, oy = 0, s = 2) => {
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const col = legend[row[x]];
+        if (col) fill(c, ox + x * s, oy + y * s, s, s, col, 0);
+      }
+    });
+  };
+
+  const framedSeamless = (base, border, openEdge = null, segY0 = 1, segY1 = -1, grain = 0.01) => (c, x, y, w, h) => {
+    framed(base, border, grain)(c, x, y, w, h);
+    if (!openEdge) return;
+    const y0 = Math.max(1, segY0);
+    const y1 = segY1 < 0 ? h - 1 : Math.min(h - 1, segY1);
+    if (y1 <= y0) return;
+    if (openEdge === 'left') fill(c, x, y + y0, 1, y1 - y0, base, grain);
+    else if (openEdge === 'right') fill(c, x + w - 1, y + y0, 1, y1 - y0, base, grain);
+  };
+
+  const makeVikingHorn = ({ bone, side, attachX, baseY, outLen = 4, upLen = 5.5, thickness = 1.75, uvScale = 4 }) => {
+    const t = thickness;
+    const tp = Math.round(t * uvScale);
+    const isLeft = side === 'left';
+    const horizW = outLen - t;
+    const horizX = isLeft ? attachX - horizW : attachX;
+    const vertX = isLeft ? attachX - outLen : attachX + horizW;
+
+    const hOpenNS = isLeft ? 'right' : 'left';
+    const hOpenS = isLeft ? 'left' : 'right';
+    const vOpenNS = isLeft ? 'left' : 'right';
+    const vOpenS = isLeft ? 'right' : 'left';
+
+    const vertH = Math.round(upLen * uvScale);
+    const segY0 = vertH - tp + 1;
+    const segY1 = vertH - 1;
+
+    return [
+      {
+        bone,
+        origin: [horizX, baseY, -t / 2],
+        size: [horizW, t, t],
+        paint: {
+          all: whiteFramed,
+          north: framedSeamless(P.white, P.black, hOpenNS),
+          south: framedSeamless(P.white, P.black, hOpenS),
+          up: framedSeamless(P.white, P.black, hOpenNS),
+          down: framedSeamless(P.white, P.black, hOpenNS),
+        },
+      },
+      {
+        bone,
+        origin: [vertX, baseY, -t / 2],
+        size: [t, upLen, t],
+        paint: {
+          all: whiteFramed,
+          north: framedSeamless(P.white, P.black, vOpenNS, segY0, segY1),
+          south: framedSeamless(P.white, P.black, vOpenS, segY0, segY1),
+          down: framedSeamless(P.white, P.black, vOpenNS),
+        },
+      },
+    ];
+  };
+
+  buildEntity({
+    id: 'captain_robo',
+    bounds: [3.2, 3.4],
+    egg: ['#A64E94', '#F7F7F2'],
+    animKind: 'biped',
+    uvScale: 4,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-4, 10, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [4, 10, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 10, 0] },
+      { name: 'arm_l', parent: 'body', pivot: [-7.5, 22, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [7.5, 22, 0] },
+      { name: 'head', parent: 'body', pivot: [0, 24, 0] },
+    ],
+    cubes: [
+      // Sturdy blocky purple legs + white armored boots
+      { bone: 'leg_l', origin: [-5.75, 2, -2.25], size: [3.5, 8, 4.5], paint: purpleFramed },
+      { bone: 'leg_l', origin: [-6, 0, -3.5], size: [4, 2, 6], paint: whiteFramed },
+      { bone: 'leg_r', origin: [2.25, 2, -2.25], size: [3.5, 8, 4.5], paint: purpleFramed },
+      { bone: 'leg_r', origin: [2, 0, -3.5], size: [4, 2, 6], paint: whiteFramed },
+      // Massive broad purple torso with crisp book-style white top highlight
+      {
+        bone: 'body', origin: [-7.5, 10, -4.5], size: [15, 14, 9],
+        paint: {
+          all: purpleFramed,
+          north: purpleTopLit,
+          south: purpleTopLit,
+          east: purpleTopLit,
+          west: purpleTopLit,
+        },
+      },
+      // Chunky purple robot arms with twin white claw prongs
+      { bone: 'arm_l', origin: [-11.5, 13, -2], size: [4, 11, 4], paint: { all: purpleFramed, north: purpleTopLit } },
+      { bone: 'arm_l', origin: [-11.25, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      { bone: 'arm_l', origin: [-9.25, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      { bone: 'arm_r', origin: [7.5, 13, -2], size: [4, 11, 4], paint: { all: purpleFramed, north: purpleTopLit } },
+      { bone: 'arm_r', origin: [7.75, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      { bone: 'arm_r', origin: [9.75, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      // Rectangular purple head with angry brows, vertical eyes, and frown
+      {
+        bone: 'head', origin: [-4, 24, -3.5], size: [8, 8.5, 7],
+        paint: {
+          all: purpleFramed,
+          north: (c, x, y, w, h) => {
+            purpleTopLit(c, x, y, w, h);
+            paintRowsScaled(c, [
+              '..KK........KK..',
+              '...KK......KK...',
+              '....K......K....',
+              '................',
+              '....K......K....',
+              '....K......K....',
+              '....K......K....',
+              '................',
+              '......KKKK......',
+              '.....K....K.....',
+              '....K......K....',
+            ], { K: P.black }, x, y + 6, 2);
+          },
+          south: purpleTopLit,
+          east: purpleTopLit,
+          west: purpleTopLit,
+        },
+      },
+      // Seamless white blocky L-shaped Viking horns
+      ...makeVikingHorn({ bone: 'head', side: 'left', attachX: -4, baseY: 28, outLen: 4, upLen: 5.5, thickness: 1.75 }),
+      ...makeVikingHorn({ bone: 'head', side: 'right', attachX: 4, baseY: 28, outLen: 4, upLen: 5.5, thickness: 1.75 }),
+    ],
+  });
+}
+
+// =========================================================================
+// 16. BOOM BOLT (Energy projectile)
 // =========================================================================
 buildEntity({
   id: 'boom_bolt',

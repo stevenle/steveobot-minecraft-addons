@@ -137,6 +137,16 @@
           "death": "mob.irongolem.death",
           "step": "mob.irongolem.walk"
         }
+      },
+      "steveo:captain_robo": {
+        "volume": 1.0,
+        "pitch": [0.85, 1.05],
+        "events": {
+          "ambient": "mob.irongolem.walk",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death",
+          "step": "mob.irongolem.walk"
+        }
       }
     }
   }
