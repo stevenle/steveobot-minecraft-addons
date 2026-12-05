@@ -137,6 +137,36 @@
           "death": "mob.irongolem.death",
           "step": "mob.irongolem.walk"
         }
+      },
+      "steveo:captain_robo": {
+        "volume": 1.0,
+        "pitch": [0.85, 1.05],
+        "events": {
+          "ambient": "mob.irongolem.walk",
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death",
+          "step": "mob.irongolem.walk"
+        }
+      },
+      "steveo:frog_knight": {
+        "volume": 0.9,
+        "pitch": [1.0, 1.2],
+        "events": {
+          "ambient": "mob.frog.ambient",
+          "hurt": "mob.frog.hurt",
+          "death": "mob.frog.death",
+          "step": "mob.frog.step"
+        }
+      },
+      "steveo:jodi": {
+        "volume": 0.9,
+        "pitch": [1.2, 1.4],
+        "events": {
+          "ambient": "mob.villager.idle",
+          "hurt": "mob.villager.hit",
+          "death": "mob.villager.death",
+          "step": "mob.wolf.step"
+        }
       }
     }
   }

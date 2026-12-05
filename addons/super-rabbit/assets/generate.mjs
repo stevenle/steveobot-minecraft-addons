@@ -1413,7 +1413,405 @@ buildEntity({
 }
 
 // =========================================================================
-// 15. BOOM BOLT (Energy projectile)
+// 15. CAPTAIN ROBO (Book-accurate Purple Viking-Horned Regular Robot Mob)
+// =========================================================================
+{
+  const captainPurple = hex('#A64E94');
+  const captainHighlight = hex('#F5EAF3');
+  const purpleFramed = framed(captainPurple, P.black, 0.015);
+  const whiteFramed = framed(P.white, P.black, 0.01);
+
+  const framedTopLit = (base, border, highlight, grain = 0.015) => (c, x, y, w, h) => {
+    framed(base, border, grain)(c, x, y, w, h);
+    if (w > 2 && h > 3) fill(c, x + 1, y + 1, w - 2, 2, highlight, 0);
+  };
+  const purpleTopLit = framedTopLit(captainPurple, P.black, captainHighlight, 0.015);
+
+  const paintRowsScaled = (c, rows, legend, ox = 0, oy = 0, s = 2) => {
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const col = legend[row[x]];
+        if (col) fill(c, ox + x * s, oy + y * s, s, s, col, 0);
+      }
+    });
+  };
+
+  const framedSeamless = (base, border, openEdge = null, segY0 = 1, segY1 = -1, grain = 0.01) => (c, x, y, w, h) => {
+    framed(base, border, grain)(c, x, y, w, h);
+    if (!openEdge) return;
+    const y0 = Math.max(1, segY0);
+    const y1 = segY1 < 0 ? h - 1 : Math.min(h - 1, segY1);
+    if (y1 <= y0) return;
+    if (openEdge === 'left') fill(c, x, y + y0, 1, y1 - y0, base, grain);
+    else if (openEdge === 'right') fill(c, x + w - 1, y + y0, 1, y1 - y0, base, grain);
+  };
+
+  const makeVikingHorn = ({ bone, side, attachX, baseY, outLen = 4, upLen = 5.5, thickness = 1.75, uvScale = 4 }) => {
+    const t = thickness;
+    const tp = Math.round(t * uvScale);
+    const isLeft = side === 'left';
+    const horizW = outLen - t;
+    const horizX = isLeft ? attachX - horizW : attachX;
+    const vertX = isLeft ? attachX - outLen : attachX + horizW;
+
+    const hOpenNS = isLeft ? 'right' : 'left';
+    const hOpenS = isLeft ? 'left' : 'right';
+    const vOpenNS = isLeft ? 'left' : 'right';
+    const vOpenS = isLeft ? 'right' : 'left';
+
+    const vertH = Math.round(upLen * uvScale);
+    const segY0 = vertH - tp + 1;
+    const segY1 = vertH - 1;
+
+    return [
+      {
+        bone,
+        origin: [horizX, baseY, -t / 2],
+        size: [horizW, t, t],
+        paint: {
+          all: whiteFramed,
+          north: framedSeamless(P.white, P.black, hOpenNS),
+          south: framedSeamless(P.white, P.black, hOpenS),
+          up: framedSeamless(P.white, P.black, hOpenNS),
+          down: framedSeamless(P.white, P.black, hOpenNS),
+        },
+      },
+      {
+        bone,
+        origin: [vertX, baseY, -t / 2],
+        size: [t, upLen, t],
+        paint: {
+          all: whiteFramed,
+          north: framedSeamless(P.white, P.black, vOpenNS, segY0, segY1),
+          south: framedSeamless(P.white, P.black, vOpenS, segY0, segY1),
+          down: framedSeamless(P.white, P.black, vOpenNS),
+        },
+      },
+    ];
+  };
+
+  buildEntity({
+    id: 'captain_robo',
+    bounds: [3.2, 3.4],
+    egg: ['#A64E94', '#F7F7F2'],
+    animKind: 'biped',
+    uvScale: 4,
+    bones: [
+      { name: 'root', pivot: [0, 0, 0] },
+      { name: 'leg_l', parent: 'root', pivot: [-4, 10, 0] },
+      { name: 'leg_r', parent: 'root', pivot: [4, 10, 0] },
+      { name: 'body', parent: 'root', pivot: [0, 10, 0] },
+      { name: 'arm_l', parent: 'body', pivot: [-7.5, 22, 0] },
+      { name: 'arm_r', parent: 'body', pivot: [7.5, 22, 0] },
+      { name: 'head', parent: 'body', pivot: [0, 24, 0] },
+    ],
+    cubes: [
+      // Sturdy blocky purple legs + white armored boots
+      { bone: 'leg_l', origin: [-5.75, 2, -2.25], size: [3.5, 8, 4.5], paint: purpleFramed },
+      { bone: 'leg_l', origin: [-6, 0, -3.5], size: [4, 2, 6], paint: whiteFramed },
+      { bone: 'leg_r', origin: [2.25, 2, -2.25], size: [3.5, 8, 4.5], paint: purpleFramed },
+      { bone: 'leg_r', origin: [2, 0, -3.5], size: [4, 2, 6], paint: whiteFramed },
+      // Massive broad purple torso with crisp book-style white top highlight
+      {
+        bone: 'body', origin: [-7.5, 10, -4.5], size: [15, 14, 9],
+        paint: {
+          all: purpleFramed,
+          north: purpleTopLit,
+          south: purpleTopLit,
+          east: purpleTopLit,
+          west: purpleTopLit,
+        },
+      },
+      // Chunky purple robot arms with twin white claw prongs
+      { bone: 'arm_l', origin: [-11.5, 13, -2], size: [4, 11, 4], paint: { all: purpleFramed, north: purpleTopLit } },
+      { bone: 'arm_l', origin: [-11.25, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      { bone: 'arm_l', origin: [-9.25, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      { bone: 'arm_r', origin: [7.5, 13, -2], size: [4, 11, 4], paint: { all: purpleFramed, north: purpleTopLit } },
+      { bone: 'arm_r', origin: [7.75, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      { bone: 'arm_r', origin: [9.75, 9, -1.75], size: [1.5, 4, 3.5], paint: whiteFramed },
+      // Rectangular purple head with angry brows, vertical eyes, and frown
+      {
+        bone: 'head', origin: [-4, 24, -3.5], size: [8, 8.5, 7],
+        paint: {
+          all: purpleFramed,
+          north: (c, x, y, w, h) => {
+            purpleTopLit(c, x, y, w, h);
+            paintRowsScaled(c, [
+              '..KK........KK..',
+              '...KK......KK...',
+              '....K......K....',
+              '................',
+              '....K......K....',
+              '....K......K....',
+              '....K......K....',
+              '................',
+              '......KKKK......',
+              '.....K....K.....',
+              '....K......K....',
+            ], { K: P.black }, x, y + 6, 2);
+          },
+          south: purpleTopLit,
+          east: purpleTopLit,
+          west: purpleTopLit,
+        },
+      },
+      // Seamless white blocky L-shaped Viking horns
+      ...makeVikingHorn({ bone: 'head', side: 'left', attachX: -4, baseY: 28, outLen: 4, upLen: 5.5, thickness: 1.75 }),
+      ...makeVikingHorn({ bone: 'head', side: 'right', attachX: 4, baseY: 28, outLen: 4, upLen: 5.5, thickness: 1.75 }),
+    ],
+  });
+}
+
+// =========================================================================
+// 16. FROG KNIGHT & JODI (Book-accurate Friendly Mobs)
+// =========================================================================
+{
+  const frogTeal = hex('#4FC0BA');
+  const knightBlue = hex('#5C78B4');
+  const capeRed = hex('#D83840');
+  const limbLilac = hex('#C2B4D4');
+
+  const jodiPink = hex('#DF3676');
+  const jodiLime = hex('#92C854');
+  const jodiHair = hex('#369E4E');
+  const jodiBlue = hex('#4E6CA8');
+
+  const paintRowsScaled = (c, rows, legend, ox = 0, oy = 0, s = 2) => {
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const col = legend[row[x]];
+        if (col) fill(c, ox + x * s, oy + y * s, s, s, col, 0);
+      }
+    });
+  };
+
+  const framedSeamless = (base, border, openEdge = null, segY0 = 1, segY1 = -1, grain = 0.01) => (c, x, y, w, h) => {
+    framed(base, border, grain)(c, x, y, w, h);
+    if (!openEdge) return;
+    const y0 = Math.max(1, segY0);
+    const y1 = segY1 < 0 ? h - 1 : Math.min(h - 1, segY1);
+    if (y1 <= y0) return;
+    if (openEdge === 'left') fill(c, x, y + y0, 1, y1 - y0, base, grain);
+    else if (openEdge === 'right') fill(c, x + w - 1, y + y0, 1, y1 - y0, base, grain);
+  };
+
+  const makeBentArm = ({ bone, side, dir, shoulderX, elbowY, upperLen, foreLen, color, thickness = 1.5, uvScale = 4 }) => {
+    const t = thickness;
+    const tp = Math.round(t * uvScale);
+    const isLeft = side === 'left';
+    const upperW = upperLen - t;
+    const upperX = isLeft ? shoulderX - upperW : shoulderX;
+    const foreX = isLeft ? shoulderX - upperLen : shoulderX + upperW;
+    const foreY = dir === 'down' ? elbowY + t - foreLen : elbowY;
+    const armPaint = framed(color, P.black, 0.01);
+
+    const upperOpenNS = isLeft ? 'right' : 'left';
+    const upperOpenS = isLeft ? 'left' : 'right';
+    const foreOpenNS = isLeft ? 'left' : 'right';
+    const foreOpenS = isLeft ? 'right' : 'left';
+
+    const foreH = Math.round(foreLen * uvScale);
+    const segY0 = dir === 'down' ? 1 : foreH - tp + 1;
+    const segY1 = dir === 'down' ? tp - 1 : foreH - 1;
+
+    return [
+      {
+        bone,
+        origin: [upperX, elbowY, -t / 2],
+        size: [upperW, t, t],
+        paint: {
+          all: armPaint,
+          north: framedSeamless(color, P.black, upperOpenNS),
+          south: framedSeamless(color, P.black, upperOpenS),
+          up: framedSeamless(color, P.black, upperOpenNS),
+          down: framedSeamless(color, P.black, upperOpenNS),
+        },
+      },
+      {
+        bone,
+        origin: [foreX, foreY, -t / 2],
+        size: [t, foreLen, t],
+        paint: {
+          all: armPaint,
+          north: framedSeamless(color, P.black, foreOpenNS, segY0, segY1),
+          south: framedSeamless(color, P.black, foreOpenS, segY0, segY1),
+          up: dir === 'down' ? framedSeamless(color, P.black, foreOpenNS) : armPaint,
+          down: dir === 'up' ? framedSeamless(color, P.black, foreOpenNS) : armPaint,
+        },
+      },
+    ];
+  };
+
+  // -------------------------------------------------------------------------
+  // 16a. FROG KNIGHT (Teal frog head, blue tunic & belt, red cape)
+  // -------------------------------------------------------------------------
+  {
+    const tealPaint = framed(frogTeal, P.black, 0.015);
+    const bluePaint = framed(knightBlue, P.black, 0.015);
+    const redCapePaint = framed(capeRed, P.black, 0.015);
+    const lilacPaint = framed(limbLilac, P.black, 0.01);
+
+    const tunicWithBelt = (c, x, y, w, h) => {
+      bluePaint(c, x, y, w, h);
+      fill(c, x + 1, y + h - 14, w - 2, 6, P.charcoal, 0);
+      fill(c, x + 1, y + h - 15, w - 2, 1, P.black, 0);
+      fill(c, x + 1, y + h - 8, w - 2, 1, P.black, 0);
+    };
+
+    // Seamless frog eye-bump (omits bottom black border on north/south/east/west so it blends into head)
+    const eyeBumpPaint = (withEye) => ({
+      all: (c, x, y, w, h) => {
+        tealPaint(c, x, y, w, h);
+        fill(c, x + 1, y + h - 1, w - 2, 1, frogTeal, 0.015);
+      },
+      north: (c, x, y, w, h) => {
+        tealPaint(c, x, y, w, h);
+        fill(c, x + 1, y + h - 1, w - 2, 1, frogTeal, 0.015);
+        if (withEye) {
+          fill(c, x + Math.floor(w / 2) - 1, y + 6, 2, 7, P.black, 0);
+        }
+      },
+    });
+
+    buildEntity({
+      id: 'frog_knight',
+      bounds: [2.4, 2.6],
+      egg: ['#4FC0BA', '#D83840'],
+      animKind: 'biped',
+      uvScale: 4,
+      bones: [
+        { name: 'root', pivot: [0, 0, 0] },
+        { name: 'leg_l', parent: 'root', pivot: [-1.75, 7, 0] },
+        { name: 'leg_r', parent: 'root', pivot: [1.75, 7, 0] },
+        { name: 'body', parent: 'root', pivot: [0, 7, 0] },
+        { name: 'arm_l', parent: 'body', pivot: [-3, 13.5, 0] },
+        { name: 'arm_r', parent: 'body', pivot: [3, 13.5, 0] },
+        { name: 'head', parent: 'body', pivot: [0, 15.5, 0] },
+      ],
+      cubes: [
+        // Lilac stick legs + slate-blue knight boots
+        { bone: 'leg_l', origin: [-2.5, 1.5, -0.75], size: [1.5, 5.5, 1.5], paint: lilacPaint },
+        { bone: 'leg_l', origin: [-3, 0, -2.25], size: [2.5, 1.5, 3.5], paint: bluePaint },
+        { bone: 'leg_r', origin: [1, 1.5, -0.75], size: [1.5, 5.5, 1.5], paint: lilacPaint },
+        { bone: 'leg_r', origin: [0.5, 0, -2.25], size: [2.5, 1.5, 3.5], paint: bluePaint },
+        // Blue knight tunic with dark belt
+        {
+          bone: 'body', origin: [-3, 7, -2.5], size: [6, 8.5, 5],
+          paint: { all: bluePaint, north: tunicWithBelt, south: tunicWithBelt, east: tunicWithBelt, west: tunicWithBelt },
+        },
+        // Flowing red cape behind back (wider at bottom so it peeks out on both sides!)
+        { bone: 'body', origin: [-4.75, 6, 2.5], size: [9.5, 9, 1.25], paint: redCapePaint },
+        // Seamless bent lilac stick arms + teal frog hands
+        ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'down', shoulderX: -3, elbowY: 12.5, upperLen: 3.5, foreLen: 4.5, color: limbLilac }),
+        { bone: 'arm_l', origin: [-6.75, 7.5, -1], size: [2, 2, 2], paint: tealPaint },
+        ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'up', shoulderX: 3, elbowY: 12.5, upperLen: 3.5, foreLen: 4.5, color: limbLilac }),
+        { bone: 'arm_r', origin: [4.75, 17, -1], size: [2, 2, 2], paint: tealPaint },
+        // Wide teal frog head with happy U-smile
+        {
+          bone: 'head', origin: [-5, 15.5, -3.5], size: [10, 7, 7],
+          paint: {
+            all: tealPaint,
+            north: (c, x, y, w, h) => {
+              tealPaint(c, x, y, w, h);
+              paintRowsScaled(c, [
+                '.....K......K.....',
+                '.....K......K.....',
+                '......K....K......',
+                '.......KKKK.......',
+              ], { K: P.black }, x + 2, y + 10, 2);
+            },
+          },
+        },
+        // Two tall square teal frog eye-bumps with vertical black eyes
+        { bone: 'head', origin: [-4, 22.5, -3], size: [3.25, 3.75, 5.5], paint: eyeBumpPaint(true) },
+        { bone: 'head', origin: [0.75, 22.5, -3], size: [3.25, 3.75, 5.5], paint: eyeBumpPaint(true) },
+      ],
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 16b. JODI (Hot-pink beanie, lime face, long green hair, blue overalls)
+  // -------------------------------------------------------------------------
+  {
+    const pinkPaint = framed(jodiPink, P.black, 0.015);
+    const limePaint = framed(jodiLime, P.black, 0.015);
+    const hairPaint = framed(jodiHair, P.black, 0.015);
+    const bluePaint = framed(jodiBlue, P.black, 0.015);
+
+    const overallsFront = (c, x, y, w, h) => {
+      pinkPaint(c, x, y, w, h);
+      // Blue overalls lower half
+      fill(c, x + 1, y + Math.floor(h * 0.42), w - 2, h - Math.floor(h * 0.42) - 1, jodiBlue, 0.015);
+      fill(c, x + 1, y + Math.floor(h * 0.42), w - 2, 1, P.black, 0);
+      // Two vertical blue straps up to shoulders
+      fill(c, x + 4, y + 1, 5, Math.floor(h * 0.42), P.black, 0);
+      fill(c, x + 5, y + 1, 3, Math.floor(h * 0.42), jodiBlue, 0.01);
+      fill(c, x + w - 9, y + 1, 5, Math.floor(h * 0.42), P.black, 0);
+      fill(c, x + w - 8, y + 1, 3, Math.floor(h * 0.42), jodiBlue, 0.01);
+    };
+
+    buildEntity({
+      id: 'jodi',
+      bounds: [2.4, 2.7],
+      egg: ['#DF3676', '#92C854'],
+      animKind: 'biped',
+      uvScale: 4,
+      bones: [
+        { name: 'root', pivot: [0, 0, 0] },
+        { name: 'leg_l', parent: 'root', pivot: [-2, 8.5, 0] },
+        { name: 'leg_r', parent: 'root', pivot: [2, 8.5, 0] },
+        { name: 'body', parent: 'root', pivot: [0, 8.5, 0] },
+        { name: 'arm_l', parent: 'body', pivot: [-3.5, 14.5, 0] },
+        { name: 'arm_r', parent: 'body', pivot: [3.5, 14.5, 0] },
+        { name: 'head', parent: 'body', pivot: [0, 16.5, 0] },
+      ],
+      cubes: [
+        // Long denim-blue stick legs + hot-pink shoes
+        { bone: 'leg_l', origin: [-2.75, 1.5, -0.75], size: [1.5, 7, 1.5], paint: bluePaint },
+        { bone: 'leg_l', origin: [-3.25, 0, -2.25], size: [2.5, 1.5, 3.5], paint: pinkPaint },
+        { bone: 'leg_r', origin: [1.25, 1.5, -0.75], size: [1.5, 7, 1.5], paint: bluePaint },
+        { bone: 'leg_r', origin: [0.75, 0, -2.25], size: [2.5, 1.5, 3.5], paint: pinkPaint },
+        // Pink shirt + blue overalls with vertical straps
+        {
+          bone: 'body', origin: [-3.5, 8.5, -2.5], size: [7, 8, 5],
+          paint: { all: bluePaint, north: overallsFront, south: overallsFront, up: pinkPaint },
+        },
+        // Seamless bent hot-pink arms + lime-green hands (right arm waving up!)
+        ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'down', shoulderX: -3.5, elbowY: 13.5, upperLen: 3.5, foreLen: 5, color: jodiPink }),
+        { bone: 'arm_l', origin: [-7.25, 8, -1], size: [2, 2, 2], paint: limePaint },
+        ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'up', shoulderX: 3.5, elbowY: 13.5, upperLen: 3.5, foreLen: 5.5, color: jodiPink }),
+        { bone: 'arm_r', origin: [5.25, 19, -1], size: [2, 2, 2], paint: limePaint },
+        // Lime-green rectangular face with cute vertical eyes & U-smile
+        {
+          bone: 'head', origin: [-3.25, 16.5, -3], size: [6.5, 6, 6],
+          paint: {
+            all: limePaint,
+            north: (c, x, y, w, h) => {
+              limePaint(c, x, y, w, h);
+              paintRowsScaled(c, [
+                '...K.....K...',
+                '...K.....K...',
+                '.............',
+                '.....K.K.....',
+                '......K......',
+              ], { K: P.black }, x, y + 8, 2);
+            },
+          },
+        },
+        // Long emerald-green hair framing both sides & cascading down the back!
+        { bone: 'head', origin: [-5, 13.5, -2], size: [1.75, 9, 5.5], paint: hairPaint },
+        { bone: 'head', origin: [3.25, 13.5, -2], size: [1.75, 9, 5.5], paint: hairPaint },
+        { bone: 'head', origin: [-5.5, 12.5, 2.5], size: [11, 10, 2], paint: hairPaint },
+        // Stepped hot-pink knit beanie on top of head!
+        { bone: 'head', origin: [-4.75, 22.5, -3.75], size: [9.5, 2.25, 7.5], paint: pinkPaint },
+        { bone: 'head', origin: [-3.25, 24.75, -2.75], size: [6.5, 2.25, 5.5], paint: pinkPaint },
+      ],
+    });
+  }
+}
+
+// =========================================================================
+// 17. BOOM BOLT (Energy projectile)
 // =========================================================================
 buildEntity({
   id: 'boom_bolt',
