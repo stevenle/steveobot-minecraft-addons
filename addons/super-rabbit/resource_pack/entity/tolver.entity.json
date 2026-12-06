@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "steveo:tolver",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/tolver"
+      },
+      "geometry": {
+        "default": "geometry.steveo_tolver"
+      },
+      "animations": {
+        "walk": "animation.steveo_tolver.walk"
+      },
+      "scripts": {
+        "scale": "1.2",
+        "animate": [
+          "walk"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.steveo_tolver"
+      ],
+      "spawn_egg": {
+        "base_color": "#F7F7F2",
+        "overlay_color": "#4F86CF"
+      }
+    }
+  }
+}

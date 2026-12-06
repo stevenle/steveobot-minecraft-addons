@@ -26,8 +26,8 @@
         "controller.render.steveo_robo_rabbit_boy"
       ],
       "spawn_egg": {
-        "base_color": "#BAC2CE",
-        "overlay_color": "#D82828"
+        "base_color": "#DF2F74",
+        "overlay_color": "#F7F7F2"
       }
     }
   }
