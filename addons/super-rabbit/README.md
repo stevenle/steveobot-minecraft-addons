@@ -8,7 +8,10 @@ Characters, robot minions, crew bosses, and King Viking's 5-floor **Boom Boom Fa
 | Mob | Health | Spawning | What it does |
 |---|---|---|---|
 | **Singing Dog** | 20 | Plains, forest, meadow (day) & spawn egg | Upright bipedal singing dog from the book. Plays cheerful note-block jingles with music-note particles and gives nearby players brief **Regeneration** and **Speed**. Healable with carrots or bones. |
-| **Robo-Rabbit Boy** | 80 | Spawn egg | Friendly robotic ally that zooms around and dashes at nearby hostile mobs. Healable with carrots or iron ingots. |
+| **Robo-Rabbit Boy** | 80 | Spawn egg | Book-accurate hot-pink square-headed robot with segmented antennae. Friendly ally that zooms around and dashes at nearby hostile mobs. Healable with carrots or iron ingots. |
+| **Plib** | 20 | Plains, forest, meadow (day) & spawn egg | Pale-blue floating ghost. Tap/right-click him for a **Mega Power-Up**: Speed III, Jump Boost III, Strength II, Resistance and Regeneration for 60 seconds. He recharges for 2 minutes per player. |
+| **Tolver** | 16 | Plains, forest, meadow (day) & spawn egg | Small grinning friend in a blue-and-white striped wizard hat. |
+| **Nugget** | 10 | Plains, forest, meadow (day) & spawn egg | Orange chicken with a red comb who clucks around Animal Town. Follows seeds. |
 
 ### King Viking's Robot Minions
 Spawn naturally at night on the surface and via spawn eggs in Creative.
@@ -51,6 +54,9 @@ Each floor has a distinct theme and a glowing **Boss Pad** in the center — wal
 ```
 /scriptevent steveo:super_rabbit factory            # place the Boom Boom Factory ahead of you
 /scriptevent steveo:super_rabbit singing_dog        # spawn Singing Dog
+/scriptevent steveo:super_rabbit plib               # spawn Plib
+/scriptevent steveo:super_rabbit tolver             # spawn Tolver
+/scriptevent steveo:super_rabbit nugget             # spawn Nugget
 /scriptevent steveo:super_rabbit billip             # spawn Billip
 /scriptevent steveo:super_rabbit king_viking        # spawn King Viking
 /scriptevent steveo:super_rabbit viking_bot         # spawn Viking-Bot

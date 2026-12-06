@@ -1,6 +1,7 @@
 /**
  * Character & boss behaviors:
  *   - Singing Dog: plays cheerful music notes and buffs nearby players.
+ *   - Plib: tap/right-click him for a timed Mega Power-Up.
  *   - Billip: hurting a player inflicts Slowness (draining their speed/power).
  *   - Rocket-Robo: jetpack flame particles and thruster hops.
  *   - Robo-Lizard: occasional short-range zap bolts.
@@ -23,6 +24,7 @@ import {
   log,
   MEGA_ROBO,
   normalize,
+  PLIB,
   ROBO_LIZARD,
   ROBO_RABBIT_BOY,
   ROCKET_ROBO,
@@ -92,6 +94,57 @@ function tickSingingDog(dog: Entity, tick: number): void {
     player.addEffect('speed', 80, { amplifier: 0, showParticles: false });
   }
 }
+
+// ---------- Plib: Mega Power-Up on interact ----------
+
+const POWER_UP_TICKS = 60 * 20;
+const POWER_UP_COOLDOWN_TICKS = 120 * 20;
+const POWER_UP_EFFECTS: ReadonlyArray<readonly [string, number]> = [
+  ['speed', 2],
+  ['jump_boost', 2],
+  ['strength', 1],
+  ['resistance', 0],
+  ['regeneration', 0],
+];
+/** Player id -> tick at which Plib can power them up again. */
+const powerUpReady = new Map<string, number>();
+
+function givePowerUp(player: Player, plib: Entity): void {
+  if (!player.isValid || !plib.isValid) return;
+  const tick = system.currentTick;
+  const ready = powerUpReady.get(player.id) ?? 0;
+  if (tick < ready) {
+    say(player, 'super_rabbit.plib.recharging', `${Math.ceil((ready - tick) / 20)}`);
+    plib.dimension.playSound('note.bass', plib.location, { volume: 0.7, pitch: 0.8 });
+    return;
+  }
+  powerUpReady.set(player.id, tick + POWER_UP_COOLDOWN_TICKS);
+  for (const [effect, amplifier] of POWER_UP_EFFECTS) {
+    player.addEffect(effect, POWER_UP_TICKS, { amplifier, showParticles: true });
+  }
+  const dim = player.dimension;
+  dim.playSound('random.levelup', player.location, { volume: 1.0, pitch: 1.3 });
+  dim.playSound('beacon.power', plib.location, { volume: 0.8, pitch: 1.5 });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    dim.spawnParticle('minecraft:totem_particle', add(player.location, { x: Math.cos(a) * 0.7, y: 1, z: Math.sin(a) * 0.7 }));
+  }
+  dim.spawnParticle('minecraft:villager_happy', add(plib.location, { x: 0, y: 1.2, z: 0 }));
+  say(player, 'super_rabbit.plib.power_up');
+}
+
+world.afterEvents.playerInteractWithEntity.subscribe((event) => {
+  if (event.target.typeId !== PLIB) return;
+  try {
+    givePowerUp(event.player, event.target);
+  } catch (err) {
+    log.warn(`Plib power-up failed: ${String(err)}`);
+  }
+});
+
+world.afterEvents.playerLeave.subscribe((event) => {
+  powerUpReady.delete(event.playerId);
+});
 
 // ---------- Robot Minions ----------
 

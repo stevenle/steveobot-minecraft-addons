@@ -3,7 +3,10 @@
     "entities": {
       "steveo:singing_dog": {
         "volume": 0.9,
-        "pitch": [1.0, 1.2],
+        "pitch": [
+          1.0,
+          1.2
+        ],
         "events": {
           "ambient": "mob.wolf.bark",
           "hurt": "mob.wolf.hurt",
@@ -13,7 +16,10 @@
       },
       "steveo:viking_bot": {
         "volume": 0.9,
-        "pitch": [1.1, 1.3],
+        "pitch": [
+          1.1,
+          1.3
+        ],
         "events": {
           "ambient": "mob.irongolem.walk",
           "hurt": "mob.irongolem.hit",
@@ -23,7 +29,10 @@
       },
       "steveo:robo_crab": {
         "volume": 0.9,
-        "pitch": [1.2, 1.4],
+        "pitch": [
+          1.2,
+          1.4
+        ],
         "events": {
           "hurt": "mob.irongolem.hit",
           "death": "mob.irongolem.death",
@@ -32,7 +41,10 @@
       },
       "steveo:robo_lizard": {
         "volume": 0.9,
-        "pitch": [1.3, 1.5],
+        "pitch": [
+          1.3,
+          1.5
+        ],
         "events": {
           "hurt": "mob.silverfish.hit",
           "death": "mob.irongolem.death",
@@ -41,7 +53,10 @@
       },
       "steveo:rocket_robo": {
         "volume": 0.9,
-        "pitch": [1.1, 1.3],
+        "pitch": [
+          1.1,
+          1.3
+        ],
         "events": {
           "ambient": "mob.blaze.breathe",
           "hurt": "mob.irongolem.hit",
@@ -50,7 +65,10 @@
       },
       "steveo:king_viking": {
         "volume": 1.0,
-        "pitch": [0.75, 0.9],
+        "pitch": [
+          0.75,
+          0.9
+        ],
         "events": {
           "ambient": "mob.pillager.idle",
           "hurt": "mob.pillager.hurt",
@@ -60,7 +78,10 @@
       },
       "steveo:billip": {
         "volume": 1.0,
-        "pitch": [1.0, 1.2],
+        "pitch": [
+          1.0,
+          1.2
+        ],
         "events": {
           "ambient": "mob.villager.idle",
           "hurt": "mob.zombie.hurt",
@@ -71,7 +92,10 @@
       },
       "steveo:robo_rabbit_boy": {
         "volume": 1.0,
-        "pitch": [1.2, 1.4],
+        "pitch": [
+          1.2,
+          1.4
+        ],
         "events": {
           "hurt": "mob.irongolem.hit",
           "death": "mob.irongolem.death",
@@ -80,7 +104,10 @@
       },
       "steveo:super_rabbit_boss": {
         "volume": 1.0,
-        "pitch": [0.65, 0.8],
+        "pitch": [
+          0.65,
+          0.8
+        ],
         "events": {
           "ambient": "mob.ravager.ambient",
           "hurt": "mob.ravager.hurt",
@@ -90,7 +117,10 @@
       },
       "steveo:mega_robot": {
         "volume": 0.9,
-        "pitch": [1.0, 1.2],
+        "pitch": [
+          1.0,
+          1.2
+        ],
         "events": {
           "ambient": "mob.irongolem.walk",
           "hurt": "mob.irongolem.hit",
@@ -100,7 +130,10 @@
       },
       "steveo:mega_robo": {
         "volume": 1.0,
-        "pitch": [0.55, 0.7],
+        "pitch": [
+          0.55,
+          0.7
+        ],
         "events": {
           "ambient": "mob.irongolem.walk",
           "hurt": "mob.irongolem.hit",
@@ -110,7 +143,10 @@
       },
       "steveo:zoom_bot": {
         "volume": 1.0,
-        "pitch": [1.3, 1.5],
+        "pitch": [
+          1.3,
+          1.5
+        ],
         "events": {
           "ambient": "mob.blaze.breathe",
           "hurt": "mob.irongolem.hit",
@@ -120,7 +156,10 @@
       },
       "steveo:smart_bot": {
         "volume": 1.0,
-        "pitch": [1.0, 1.2],
+        "pitch": [
+          1.0,
+          1.2
+        ],
         "events": {
           "ambient": "random.orb",
           "hurt": "mob.irongolem.hit",
@@ -130,7 +169,10 @@
       },
       "steveo:vacu_bot": {
         "volume": 1.0,
-        "pitch": [0.7, 0.9],
+        "pitch": [
+          0.7,
+          0.9
+        ],
         "events": {
           "ambient": "mob.blaze.breathe",
           "hurt": "mob.irongolem.hit",
@@ -140,7 +182,10 @@
       },
       "steveo:captain_robo": {
         "volume": 1.0,
-        "pitch": [0.85, 1.05],
+        "pitch": [
+          0.85,
+          1.05
+        ],
         "events": {
           "ambient": "mob.irongolem.walk",
           "hurt": "mob.irongolem.hit",
@@ -150,7 +195,10 @@
       },
       "steveo:frog_knight": {
         "volume": 0.9,
-        "pitch": [1.0, 1.2],
+        "pitch": [
+          1.0,
+          1.2
+        ],
         "events": {
           "ambient": "mob.frog.ambient",
           "hurt": "mob.frog.hurt",
@@ -160,12 +208,53 @@
       },
       "steveo:jodi": {
         "volume": 0.9,
-        "pitch": [1.2, 1.4],
+        "pitch": [
+          1.2,
+          1.4
+        ],
         "events": {
           "ambient": "mob.villager.idle",
           "hurt": "mob.villager.hit",
           "death": "mob.villager.death",
           "step": "mob.wolf.step"
+        }
+      },
+      "steveo:plib": {
+        "volume": 0.8,
+        "pitch": [
+          1.0,
+          1.2
+        ],
+        "events": {
+          "ambient": "mob.allay.idle",
+          "hurt": "mob.allay.hurt",
+          "death": "mob.allay.death"
+        }
+      },
+      "steveo:tolver": {
+        "volume": 0.9,
+        "pitch": [
+          1.4,
+          1.6
+        ],
+        "events": {
+          "ambient": "mob.villager.idle",
+          "hurt": "mob.villager.hit",
+          "death": "mob.villager.death",
+          "step": "mob.wolf.step"
+        }
+      },
+      "steveo:nugget": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.1
+        ],
+        "events": {
+          "ambient": "mob.chicken.say",
+          "hurt": "mob.chicken.hurt",
+          "death": "mob.chicken.hurt",
+          "step": "mob.chicken.step"
         }
       }
     }

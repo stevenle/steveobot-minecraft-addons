@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "steveo:plib",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/plib"
+      },
+      "geometry": {
+        "default": "geometry.steveo_plib"
+      },
+      "animations": {
+        "hover": "animation.steveo_plib.hover"
+      },
+      "scripts": {
+        "scale": "1.3",
+        "animate": [
+          "hover"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.steveo_plib"
+      ],
+      "spawn_egg": {
+        "base_color": "#BFE3E0",
+        "overlay_color": "#141418"
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@
       "minecraft:type_family": { "family": ["steveo_robo_rabbit_boy", "steveo_ally", "mob"] },
       "minecraft:health": { "value": 80, "max": 80 },
       "minecraft:attack": { "damage": 6 },
-      "minecraft:collision_box": { "width": 0.75, "height": 1.85 },
+      "minecraft:collision_box": { "width": 0.7, "height": 1.7 },
       "minecraft:movement": { "value": 0.32 },
       "minecraft:movement.basic": {},
       "minecraft:navigation.walk": { "can_path_over_water": true, "avoid_damage_blocks": true },

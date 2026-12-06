@@ -784,58 +784,7 @@ buildEntity({
   ],
 });
 
-// =========================================================================
-// 8. ROBO-RABBIT BOY (Floor 1 Boss — Speedy Metallic Double)
-// =========================================================================
-buildEntity({
-  id: 'robo_rabbit_boy',
-  bounds: [2.5, 3],
-  egg: ['#BAC2CE', '#D82828'],
-  animKind: 'biped',
-  bones: [
-    { name: 'root', pivot: [0, 0, 0] },
-    { name: 'leg_l', parent: 'root', pivot: [-2.5, 9, 0] },
-    { name: 'leg_r', parent: 'root', pivot: [2.5, 9, 0] },
-    { name: 'body', parent: 'root', pivot: [0, 9, 0] },
-    { name: 'arm_l', parent: 'body', pivot: [-5.5, 18, 0] },
-    { name: 'arm_r', parent: 'body', pivot: [5.5, 18, 0] },
-    { name: 'head', parent: 'body', pivot: [0, 20, 0] },
-  ],
-  cubes: [
-    { bone: 'leg_l', origin: [-4, 3, -2], size: [3, 6, 4], paint: P.steel },
-    { bone: 'leg_l', origin: [-4.5, 0, -3], size: [4, 3, 5], paint: P.red },
-    { bone: 'leg_r', origin: [1, 3, -2], size: [3, 6, 4], paint: P.steel },
-    { bone: 'leg_r', origin: [0.5, 0, -3], size: [4, 3, 5], paint: P.red },
-    {
-      bone: 'body', origin: [-4.5, 9, -3], size: [9, 11, 6],
-      paint: {
-        all: framed(P.steelLight, P.steelDark),
-        north: (c, x, y, w, h) => {
-          framed(P.steelLight, P.steelDark)(c, x, y, w, h);
-          fill(c, x + 3, y + 3, 3, 3, P.red, 0);
-          fill(c, x + 4, y + 4, 1, 1, P.cyan, 0);
-        },
-      },
-    },
-    { bone: 'arm_l', origin: [-7.5, 10, -2], size: [3, 9, 4], paint: P.steel },
-    { bone: 'arm_r', origin: [4.5, 10, -2], size: [3, 9, 4], paint: P.steel },
-    {
-      bone: 'head', origin: [-4.5, 20, -4.5], size: [9, 8, 9],
-      paint: {
-        all: framed(P.steelLight, P.steelDark),
-        north: (c, x, y, w, h) => {
-          framed(P.steelLight, P.steelDark)(c, x, y, w, h);
-          fill(c, x + 1, y + 2, 7, 2, P.black, 0);
-          fill(c, x + 2, y + 2, 2, 2, P.cyan, 0);
-          fill(c, x + 5, y + 2, 2, 2, P.cyan, 0);
-        },
-      },
-    },
-    // Tall metallic rabbit ears
-    { bone: 'head', origin: [-4, 28, -1.5], size: [3, 8, 2], paint: { all: P.steelLight, north: P.cyan } },
-    { bone: 'head', origin: [1, 28, -1.5], size: [3, 8, 2], paint: { all: P.steelLight, north: P.cyan } },
-  ],
-});
+// (8. Robo-Rabbit Boy now lives in section 16c with the other book-accurate friends.)
 
 // =========================================================================
 // 9. SUPER RABBIT BOSS (Floor 3 Boss — Giant Dark Corrupted Rabbit)
@@ -1563,7 +1512,7 @@ buildEntity({
 }
 
 // =========================================================================
-// 16. FROG KNIGHT & JODI (Book-accurate Friendly Mobs)
+// 16. FROG KNIGHT, JODI, ROBO-RABBIT BOY, PLIB, TOLVER & NUGGET (Book-accurate Friendly Mobs)
 // =========================================================================
 {
   const frogTeal = hex('#4FC0BA');
@@ -1805,6 +1754,266 @@ buildEntity({
         // Stepped hot-pink knit beanie on top of head!
         { bone: 'head', origin: [-4.75, 22.5, -3.75], size: [9.5, 2.25, 7.5], paint: pinkPaint },
         { bone: 'head', origin: [-3.25, 24.75, -2.75], size: [6.5, 2.25, 5.5], paint: pinkPaint },
+      ],
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 16c. ROBO-RABBIT BOY (Book-accurate: hot-pink square head, segmented antennae)
+  // -------------------------------------------------------------------------
+  {
+    const roboPink = hex('#DF2F74');
+    const roboShine = hex('#F6DCE6');
+    const pinkPaint = framed(roboPink, P.black, 0.015);
+    const segPaint = framed(P.white, P.black, 0);
+    const blackPaint = framed(P.black, P.black, 0);
+    // Pale highlight strip down the left edge, as the book draws it
+    const shine = (c, x, y, w, h) => {
+      pinkPaint(c, x, y, w, h);
+      fill(c, x + 2, y + 2, 2, h - 4, roboShine, 0);
+    };
+    const antenna = (sx) => {
+      const out = [];
+      const stalkX = sx < 0 ? -4 : 2.5;
+      for (let i = 0; i < 4; i++) out.push({ bone: 'head', origin: [stalkX, 27 + i * 1.5, -0.75], size: [1.5, 1.5, 1.5], paint: segPaint });
+      for (let i = 1; i <= 3; i++) out.push({ bone: 'head', origin: [stalkX + sx * i * 1.5, 31.5, -0.75], size: [1.5, 1.5, 1.5], paint: segPaint });
+      return out;
+    };
+
+    buildEntity({
+      id: 'robo_rabbit_boy',
+      bounds: [2.6, 3],
+      egg: ['#DF2F74', '#F7F7F2'],
+      animKind: 'biped',
+      uvScale: 4,
+      bones: [
+        { name: 'root', pivot: [0, 0, 0] },
+        { name: 'leg_l', parent: 'root', pivot: [-1.5, 8, 0] },
+        { name: 'leg_r', parent: 'root', pivot: [1.5, 8, 0] },
+        { name: 'body', parent: 'root', pivot: [0, 8, 0] },
+        { name: 'arm_l', parent: 'body', pivot: [-3, 11.75, 0] },
+        { name: 'arm_r', parent: 'body', pivot: [3, 11.75, 0] },
+        { name: 'head', parent: 'body', pivot: [0, 16, 0] },
+      ],
+      cubes: [
+        // Black stick legs with little feet
+        { bone: 'leg_l', origin: [-2.25, 0, -0.75], size: [1.5, 8, 1.5], paint: blackPaint },
+        { bone: 'leg_l', origin: [-2.25, 0, -2.25], size: [1.5, 1.5, 1.5], paint: blackPaint },
+        { bone: 'leg_r', origin: [0.75, 0, -0.75], size: [1.5, 8, 1.5], paint: blackPaint },
+        { bone: 'leg_r', origin: [0.75, 0, -2.25], size: [1.5, 1.5, 1.5], paint: blackPaint },
+        // Narrow pink body
+        { bone: 'body', origin: [-3, 8, -2.25], size: [6, 8, 4.5], paint: { all: pinkPaint, north: shine } },
+        // Black stick arms, both bent up
+        ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'up', shoulderX: -3, elbowY: 11, upperLen: 5, foreLen: 6, color: P.black }),
+        ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'up', shoulderX: 3, elbowY: 11, upperLen: 5, foreLen: 6, color: P.black }),
+        // Big square pink head with vertical eyes & U-smile
+        {
+          bone: 'head', origin: [-6.5, 16, -4.5], size: [13, 11, 9],
+          paint: {
+            all: pinkPaint,
+            north: (c, x, y, w, h) => {
+              shine(c, x, y, w, h);
+              paintRowsScaled(c, [
+                '........K........K........',
+                '........K........K........',
+                '........K........K........',
+                '........K........K........',
+                '........K........K........',
+                '........K........K........',
+                '..........................',
+                '..........K.....K.........',
+                '..........K.....K.........',
+                '...........KKKKK..........',
+              ], { K: P.black }, x, y + 10, 2);
+            },
+          },
+        },
+        // Two segmented white L-shaped antennae
+        ...antenna(-1),
+        ...antenna(1),
+      ],
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 16d. PLIB (Pale-blue floating ghost; legs blend into the body, no seam)
+  // -------------------------------------------------------------------------
+  {
+    const plibBlue = hex('#BFE3E0');
+    const bluePaint = framed(plibBlue, P.black, 0.01);
+    const openRow = (c, x, y, w) => fill(c, x + 1, y, w - 2, 1, plibBlue, 0.01);
+    // Leg tabs: no outline along the top, so they read as part of the body
+    const tabPaint = {
+      all: bluePaint,
+      ...Object.fromEntries(['north', 'south', 'east', 'west'].map((f) => [f, (c, x, y, w, h) => {
+        bluePaint(c, x, y, w, h);
+        openRow(c, x, y, w);
+      }])),
+    };
+    // Body front/back: bottom outline only in the notches between legs, top open under the cap
+    const bodyFront = (withFace) => (c, x, y, w, h) => {
+      bluePaint(c, x, y, w, h);
+      for (const tx of [0, 12, 24]) openRow(c, x + tx, y + h - 1, 8);
+      openRow(c, x + 4, y, 24);
+      if (!withFace) return;
+      paintRowsScaled(c, [
+        '.....K....K.....',
+        '.....K....K.....',
+        '.....K....K.....',
+        '................',
+        '......K..K......',
+        '.......KK.......',
+      ], { K: P.black }, x, y + 8, 2);
+    };
+    const bodySide = (c, x, y, w, h) => {
+      bluePaint(c, x, y, w, h);
+      openRow(c, x, y + h - 1, w);
+    };
+    const capPaint = {
+      all: bluePaint,
+      ...Object.fromEntries(['north', 'south'].map((f) => [f, (c, x, y, w, h) => {
+        bluePaint(c, x, y, w, h);
+        openRow(c, x, y + h - 1, w);
+      }])),
+    };
+
+    buildEntity({
+      id: 'plib',
+      bounds: [2, 2.2],
+      egg: ['#BFE3E0', '#141418'],
+      animKind: 'hover',
+      uvScale: 4,
+      scale: '1.3',
+      bones: [
+        { name: 'root', pivot: [0, 0, 0] },
+        { name: 'body', parent: 'root', pivot: [0, 5, 0] },
+        { name: 'arm_l', parent: 'body', pivot: [-4, 10.5, 0] },
+        { name: 'arm_r', parent: 'body', pivot: [4, 10.5, 0] },
+      ],
+      cubes: [
+        // Three tattered leg tabs (floating 5px off the ground)
+        { bone: 'body', origin: [-4, 5, -2.5], size: [2, 1.5, 5], paint: tabPaint },
+        { bone: 'body', origin: [-1, 5, -2.5], size: [2, 1.5, 5], paint: tabPaint },
+        { bone: 'body', origin: [2, 5, -2.5], size: [2, 1.5, 5], paint: tabPaint },
+        {
+          bone: 'body', origin: [-4, 6.5, -2.5], size: [8, 8, 5],
+          paint: { all: bluePaint, north: bodyFront(true), south: bodyFront(false), east: bodySide, west: bodySide },
+        },
+        // Stepped top
+        { bone: 'body', origin: [-3, 14.5, -2.5], size: [6, 1, 5], paint: capPaint },
+        // Thin black stick arms: one raised, one down
+        ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'up', shoulderX: -4, elbowY: 10, upperLen: 3, foreLen: 3.5, color: P.black, thickness: 1 }),
+        ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'down', shoulderX: 4, elbowY: 10, upperLen: 3, foreLen: 3.5, color: P.black, thickness: 1 }),
+      ],
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 16e. TOLVER (Small white friend in a blue-and-white striped wizard hat)
+  // -------------------------------------------------------------------------
+  {
+    const hatBlue = hex('#4F86CF');
+    const whitePaint = framed(P.white, P.black, 0.01);
+    const hatBluePaint = framed(hatBlue, P.black, 0.015);
+    const tiers = [[6, hatBluePaint], [5, whitePaint], [4, hatBluePaint], [3, whitePaint], [2, hatBluePaint], [1, whitePaint]];
+
+    buildEntity({
+      id: 'tolver',
+      bounds: [2, 2.6],
+      egg: ['#F7F7F2', '#4F86CF'],
+      animKind: 'biped',
+      uvScale: 4,
+      scale: '1.2',
+      bones: [
+        { name: 'root', pivot: [0, 0, 0] },
+        { name: 'leg_l', parent: 'root', pivot: [-1.25, 3.5, 0] },
+        { name: 'leg_r', parent: 'root', pivot: [1.25, 3.5, 0] },
+        { name: 'body', parent: 'root', pivot: [0, 3.5, 0] },
+        { name: 'arm_l', parent: 'body', pivot: [-2.5, 7, 0] },
+        { name: 'arm_r', parent: 'body', pivot: [2.5, 7, 0] },
+      ],
+      cubes: [
+        { bone: 'leg_l', origin: [-1.75, 0, -0.5], size: [1, 3.5, 1], paint: whitePaint },
+        { bone: 'leg_r', origin: [0.75, 0, -0.5], size: [1, 3.5, 1], paint: whitePaint },
+        // White body with vertical eyes and a big toothy grin
+        {
+          bone: 'body', origin: [-2.5, 3.5, -1.75], size: [5, 6.5, 3.5],
+          paint: {
+            all: whitePaint,
+            north: (c, x, y, w, h) => {
+              whitePaint(c, x, y, w, h);
+              fill(c, x + 6, y + 5, 2, 6, P.black, 0);
+              fill(c, x + 12, y + 5, 2, 6, P.black, 0);
+              paintRowsScaled(c, [
+                'KKKKKKK',
+                'KWKWKWK',
+                '.KKKKK.',
+              ], { K: P.black, W: [255, 255, 255] }, x + 3, y + 14, 2);
+            },
+          },
+        },
+        // White stick arms thrown up
+        ...makeBentArm({ bone: 'arm_l', side: 'left', dir: 'up', shoulderX: -2.5, elbowY: 6.5, upperLen: 2.5, foreLen: 3, color: P.white, thickness: 1 }),
+        ...makeBentArm({ bone: 'arm_r', side: 'right', dir: 'up', shoulderX: 2.5, elbowY: 6.5, upperLen: 2.5, foreLen: 3, color: P.white, thickness: 1 }),
+        // Wide blue brim + striped stepped cone
+        { bone: 'body', origin: [-6, 10, -6], size: [12, 1, 12], paint: hatBluePaint },
+        ...tiers.map(([s, paint], i) => ({ bone: 'body', origin: [-s / 2, 11 + i * 2, -s / 2], size: [s, 2, s], paint })),
+      ],
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 16f. NUGGET (Orange chicken with a red comb, square eyes, flared wings)
+  // -------------------------------------------------------------------------
+  {
+    const nuggetOrange = hex('#EE8A55');
+    const combRed = hex('#E0344C');
+    const orangePaint = framed(nuggetOrange, P.black, 0.015);
+    const combPaint = framed(combRed, P.black, 0.01);
+    const blackPaint = framed(P.black, P.black, 0);
+    const eyeSide = (c, x, y, w, h) => {
+      orangePaint(c, x, y, w, h);
+      fill(c, x + 4, y + 4, 12, 12, P.black, 0);
+      fill(c, x + 6, y + 6, 8, 8, [255, 255, 255], 0);
+      fill(c, x + 9, y + 9, 3, 3, P.black, 0);
+    };
+
+    buildEntity({
+      id: 'nugget',
+      bounds: [2, 2],
+      egg: ['#EE8A55', '#E0344C'],
+      animKind: 'biped',
+      uvScale: 4,
+      bones: [
+        { name: 'root', pivot: [0, 0, 0] },
+        { name: 'leg_l', parent: 'root', pivot: [-1.5, 4, 0] },
+        { name: 'leg_r', parent: 'root', pivot: [1.5, 4, 0] },
+        { name: 'body', parent: 'root', pivot: [0, 4, 0] },
+        { name: 'arm_l', parent: 'body', pivot: [-3.5, 7.5, 0] },
+        { name: 'arm_r', parent: 'body', pivot: [3.5, 7.5, 0] },
+        { name: 'head', parent: 'body', pivot: [0, 12, -1.25] },
+      ],
+      cubes: [
+        { bone: 'leg_l', origin: [-2, 0, -0.5], size: [1, 4, 1], paint: blackPaint },
+        { bone: 'leg_l', origin: [-2, 0, -2], size: [1, 1, 1.5], paint: blackPaint },
+        { bone: 'leg_r', origin: [1, 0, -0.5], size: [1, 4, 1], paint: blackPaint },
+        { bone: 'leg_r', origin: [1, 0, -2], size: [1, 1, 1.5], paint: blackPaint },
+        { bone: 'body', origin: [-3.5, 4, -3], size: [7, 5, 6], paint: orangePaint },
+        // Tail
+        { bone: 'body', origin: [-1.5, 6, 3], size: [3, 2.5, 2], paint: orangePaint },
+        // Neck
+        { bone: 'body', origin: [-1.25, 9, -2.5], size: [2.5, 3, 2.5], paint: orangePaint },
+        // Stepped wings flaring up and out
+        { bone: 'arm_l', origin: [-6.5, 7, -2], size: [3, 1.5, 4], paint: orangePaint },
+        { bone: 'arm_l', origin: [-8, 8, -2], size: [1.5, 2, 4], paint: orangePaint },
+        { bone: 'arm_r', origin: [3.5, 7, -2], size: [3, 1.5, 4], paint: orangePaint },
+        { bone: 'arm_r', origin: [6.5, 8, -2], size: [1.5, 2, 4], paint: orangePaint },
+        // Head with a big square eye on each side, beak in front
+        { bone: 'head', origin: [-2.5, 12, -4], size: [5, 5, 5], paint: { all: orangePaint, east: eyeSide, west: eyeSide } },
+        { bone: 'head', origin: [-0.75, 13.5, -5.5], size: [1.5, 1.5, 1.5], paint: orangePaint },
+        // Notched red comb
+        { bone: 'head', origin: [-0.5, 17, -3.5], size: [1, 1, 3.5], paint: combPaint },
+        ...[-3.5, -2.25, -1].map((z) => ({ bone: 'head', origin: [-0.5, 18, z], size: [1, 1, 1], paint: combPaint })),
       ],
     });
   }
